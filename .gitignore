@@ -216,3 +216,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project local virtual environments and caches
+full_project/.venv/
+full_project/data/*.db
+full_project/data/*.pkl
+full_project/data/uploads/*
+!full_project/data/uploads/.gitkeep
+
