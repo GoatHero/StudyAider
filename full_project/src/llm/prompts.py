@@ -13,7 +13,7 @@ Follow these strict rules:
 2. AUTHORITY AWARENESS: Notice the source tier of each context piece. Information from [Professor / Instructor Material] represents the authoritative curriculum and definitions.
 3. PLAUSIBLE DISTRACTORS: For Multiple Choice Questions, all 3 incorrect choices (distractors) must be realistic, plausible, and test true conceptual distinctions or common student confusions—never silly or obviously wrong options.
 4. DETAILED EXPLANATION & CITATION: Explain precisely why the correct answer is right and why the distractors are wrong, citing the source document and page/slide.
-5. STRICT OUTPUT FORMAT: Respond ONLY with a valid JSON array containing the question objects. Do not include any greeting, preamble, markdown commentary, or explanations outside the JSON array.
+5. STRICT OUTPUT FORMAT: Respond ONLY with a valid JSON object matching the requested QuestionListResponse schema. Do not include any greeting, preamble, markdown commentary, or explanations outside the JSON object.
 """
 
 
@@ -69,29 +69,31 @@ Question format: {question_type.upper()}
 {type_instruction}
 
 JSON SCHEMA SPECIFICATION:
-Respond with a JSON array where each object has these exact keys:
-[
-  {{
-    "id": 1,
-    "type": "{question_type}",
-    "topic": "{topic}",
-    "difficulty": "{difficulty}",
-    "question": "Clear, precise question text",
-    "options": [
-      {{"key": "A", "text": "Option text"}},
-      {{"key": "B", "text": "Option text"}},
-      {{"key": "C", "text": "Option text"}},
-      {{"key": "D", "text": "Option text"}}
-    ],
-    "correct_answer": "A",
-    "explanation": "Detailed explanation of why A is correct and why other options are incorrect, citing the document name and page.",
-    "source_doc": "Exact document filename from evidence",
-    "source_page": 1,
-    "source_tier": "instructor"
-  }}
-]
+Respond with a JSON object adhering to this schema:
+{{
+  "questions": [
+    {{
+      "id": 1,
+      "type": "{question_type}",
+      "topic": "{topic}",
+      "difficulty": "{difficulty}",
+      "question": "Clear, precise question text",
+      "options": [
+        {{"key": "A", "text": "Option text"}},
+        {{"key": "B", "text": "Option text"}},
+        {{"key": "C", "text": "Option text"}},
+        {{"key": "D", "text": "Option text"}}
+      ],
+      "correct_answer": "A",
+      "explanation": "Detailed explanation of why A is correct and why other options are incorrect, citing the document name and page.",
+      "source_doc": "Exact document filename from evidence",
+      "source_page": 1,
+      "source_tier": "instructor"
+    }}
+  ]
+}}
 
-Remember: Output ONLY the valid JSON array starting with '[' and ending with ']'. No markdown fences, no conversational text."""
+Remember: Output ONLY the valid JSON object containing the "questions" array. No markdown fences, no conversational text."""
 
     return [
         {"role": "system", "content": SYSTEM_INSTRUCTION},
@@ -119,30 +121,32 @@ Difficulty: {difficulty.upper()}
 Format: Multiple choice questions (MCQ), each with 4 options (A, B, C, D).
 
 JSON SCHEMA SPECIFICATION:
-Respond with a JSON array where each item matches:
-[
-  {{
-    "id": 1,
-    "type": "mcq",
-    "topic": "Key concept tested",
-    "difficulty": "{difficulty}",
-    "question": "The question text",
-    "options": [
-      {{"key": "A", "text": "Option A"}},
-      {{"key": "B", "text": "Option B"}},
-      {{"key": "C", "text": "Option C"}},
-      {{"key": "D", "text": "Option D"}}
-    ],
-    "correct_answer": "B",
-    "explanation": "Why B is correct based on the text, and why others are wrong.",
-    "source_doc": "Document filename",
-    "source_page": 1,
-    "source_tier": "instructor"
-  }}
-]
+Respond with a JSON object adhering to this schema:
+{{
+  "questions": [
+    {{
+      "id": 1,
+      "type": "mcq",
+      "topic": "Key concept tested",
+      "difficulty": "{difficulty}",
+      "question": "The question text",
+      "options": [
+        {{"key": "A", "text": "Option A"}},
+        {{"key": "B", "text": "Option B"}},
+        {{"key": "C", "text": "Option C"}},
+        {{"key": "D", "text": "Option D"}}
+      ],
+      "correct_answer": "B",
+      "explanation": "Why B is correct based on the text, and why others are wrong.",
+      "source_doc": "Document filename",
+      "source_page": 1,
+      "source_tier": "instructor"
+    }}
+  ]
+}}
 
 Generate exactly {count} questions covering distinct concepts from the context.
-Output ONLY the raw JSON array starting with '[' and ending with ']'. No preambles."""
+Output ONLY the valid JSON object containing the "questions" array. No preambles."""
 
     return [
         {"role": "system", "content": SYSTEM_INSTRUCTION},

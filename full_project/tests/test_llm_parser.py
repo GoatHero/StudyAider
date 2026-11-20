@@ -91,6 +91,38 @@ Good luck studying for your exam!"""
         self.assertEqual(q.options[0].text, "Organizing items into familiar units")
 
 
+    def test_parse_structured_output_object(self):
+        structured_json = """{
+          "questions": [
+            {
+              "id": 1,
+              "type": "mcq",
+              "topic": "Neural Networks",
+              "difficulty": "medium",
+              "question": "What is the primary role of an activation function?",
+              "options": [
+                {"key": "A", "text": "To introduce non-linearity into the network"},
+                {"key": "B", "text": "To compute gradients during backprop"},
+                {"key": "C", "text": "To normalize input batches"},
+                {"key": "D", "text": "To store model weights"}
+              ],
+              "correct_answer": "A",
+              "explanation": "Activation functions allow neural networks to learn non-linear decision boundaries.",
+              "source_doc": "Lecture_DL.pdf",
+              "source_page": 12,
+              "source_tier": "instructor"
+            }
+          ]
+        }"""
+        questions = parse_questions_from_response(structured_json)
+        self.assertEqual(len(questions), 1)
+        q = questions[0]
+        self.assertEqual(q.id, 1)
+        self.assertEqual(q.topic, "Neural Networks")
+        self.assertEqual(q.correct_answer, "A")
+        self.assertEqual(len(q.options), 4)
+
+
 if __name__ == "__main__":
     unittest.main()
 

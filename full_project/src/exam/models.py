@@ -4,7 +4,7 @@ and student exam evaluations.
 """
 from enum import Enum
 from typing import List, Optional, Dict, Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class AuthorityTier(str, Enum):
@@ -42,6 +42,79 @@ class PracticeQuestion(BaseModel):
     source_tier: AuthorityTier = AuthorityTier.INSTRUCTOR
     difficulty: DifficultyLevel = DifficultyLevel.MEDIUM
     topic: Optional[str] = Field(None, description="Specific topic or concept tested")
+
+    @field_validator("type", mode="before")
+    @classmethod
+    def normalize_type(cls, v: Any) -> Any:
+        if isinstance(v, str):
+            v_clean = v.strip().lower()
+            if "mcq" in v_clean:
+                return QuestionType.MCQ
+            if "true" in v_clean or "false" in v_clean:
+                return QuestionType.TRUE_FALSE
+            if "short" in v_clean:
+                return QuestionType.SHORT_ANSWER
+            if "fill" in v_clean:
+                return QuestionType.FILL_IN_BLANK
+        return v
+
+    @field_validator("source_tier", mode="before")
+    @classmethod
+    def normalize_tier(cls, v: Any) -> Any:
+        if isinstance(v, str):
+            v_clean = v.strip().lower()
+            if "prof" in v_clean or "instructor" in v_clean:
+                return AuthorityTier.INSTRUCTOR
+            if "student" in v_clean or "peer" in v_clean:
+                return AuthorityTier.STUDENT
+        return v
+
+    @field_validator("difficulty", mode="before")
+    @classmethod
+    def normalize_difficulty(cls, v: Any) -> Any:
+        if isinstance(v, str):
+            v_clean = v.strip().lower()
+            if "easy" in v_clean:
+                return DifficultyLevel.EASY
+            if "hard" in v_clean:
+                return DifficultyLevel.HARD
+            if "medium" in v_clean:
+                return DifficultyLevel.MEDIUM
+        return v
+
+    @field_validator("options", mode="before")
+    @classmethod
+    def normalize_options(cls, v: Any) -> Any:
+        if v is None:
+            return None
+        if isinstance(v, list):
+            normalized = []
+            for item in v:
+                if isinstance(item, dict):
+                    normalized.append(item)
+                elif isinstance(item, str):
+                    # Handle raw strings like 'A) Option' or 'A. Option'
+                    parts = item.split(")", 1) if ")" in item else item.split(".", 1)
+                    if len(parts) == 2 and len(parts[0].strip()) <= 2:
+                        normalized.append({"key": parts[0].strip().upper(), "text": parts[1].strip()})
+                    else:
+                        key_char = chr(ord("A") + len(normalized))
+                        normalized.append({"key": key_char, "text": item.strip()})
+                elif isinstance(item, QuestionOption):
+                    normalized.append(item)
+            return normalized
+        return v
+
+
+class QuestionListResponse(BaseModel):
+    """
+    Top-level structured output container for OpenAI Structured Outputs
+    (response_format / beta.chat.completions.parse).
+    """
+    questions: List[PracticeQuestion] = Field(
+        ...,
+        description="List of rigorous practice questions grounded in the study materials"
+    )
 
 
 class PracticeExam(BaseModel):

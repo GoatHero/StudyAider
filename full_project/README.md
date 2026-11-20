@@ -11,12 +11,14 @@ Optimized specifically for **lower-end local hardware** (4GB–6GB VRAM GPUs or 
 1. **Multi-Format Document Ingestion & Image-to-Text (OCR)**:
    - Digital PDFs and scanned textbook chapters (via PyMuPDF & fallback).
    - PowerPoint lecture slides (`.pptx`) extracting titles, bullet points, shape tables, and speaker notes.
+   - Plain text notes and markdown summaries (`.txt`, `.md`).
    - Scanned and photographed notes (`.png`, `.jpg`, `.jpeg`, `.webp`) via image enhancement and OCR.
 2. **Authority-Weighted Local RAG**:
    - Allows users to tag files as **[Professor / Instructor Material]** or **[Student / Peer Notes]**.
    - Applies an authority multiplier (default: **1.35x**) during semantic retrieval, ensuring professor definitions and lecture slides take precedence over student scratch notes while still using student notes when extra detail is needed.
    - Zero LLM VRAM overhead: embeddings are computed locally using `all-MiniLM-L6-v2` on CPU.
-3. **Dual Generation Modes**:
+3. **OpenAI Structured Outputs & Dual Generation Modes**:
+   - **OpenAI Structured Outputs Enforcement**: Leverages LM Studio's grammar-constrained sampling (`beta.chat.completions.parse` with strict JSON schema) guaranteeing that every response adheres to strongly typed Pydantic models with zero format breakage.
    - **Targeted Topic Drill (On-Demand)**: Enter any concept (e.g. *"Hebbian learning"*, *"Retroactive interference"*) to generate instant targeted questions with deep explanations and citations.
    - **Comprehensive Practice Exam**: Generate multi-question practice exams across your entire study library with customizable question counts and difficulty levels (Easy, Medium, Hard).
 4. **Interactive Exam Taking & Active Recall**:

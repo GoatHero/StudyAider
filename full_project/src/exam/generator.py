@@ -5,6 +5,7 @@ Combines Authority-Weighted RAG retrieval with Qwen 2.5 3B generation for:
 2. Comprehensive multi-document practice exams
 3. Automated exam grading and citation evaluation
 """
+import logging
 import time
 from typing import List, Dict, Any, Optional
 from datetime import datetime
@@ -12,13 +13,16 @@ from datetime import datetime
 from config import AUTHORITY_WEIGHTS, DEFAULT_TOP_K, DEFAULT_MODEL_NAME
 from src.exam.models import (
     PracticeQuestion, PracticeExam, QuestionEvaluation,
-    ExamEvaluationResult, AuthorityTier, QuestionType, DifficultyLevel
+    ExamEvaluationResult, AuthorityTier, QuestionType, DifficultyLevel,
+    QuestionListResponse
 )
 from src.rag.vector_store import VectorStore
 from src.llm.client import LMStudioClient
 from src.llm.prompts import build_topic_prompt, build_exam_prompt
 from src.llm.parser import parse_questions_from_response
 from src.utils.helpers import format_source_badge
+
+logger = logging.getLogger(__name__)
 
 
 class ExamOrchestrator:
@@ -74,16 +78,26 @@ class ExamOrchestrator:
             count=count
         )
 
-        # 3. Call local LM Studio model
-        raw_response = self.llm_client.generate_completion(
-            messages=messages,
-            model=model_name,
-            temperature=0.25
-        )
-
-        # 4. Parse & validate response
-        questions = parse_questions_from_response(raw_response)
-        return questions
+        # 3. Call local LM Studio model using OpenAI Structured Outputs
+        try:
+            structured_res = self.llm_client.generate_structured(
+                messages=messages,
+                response_format=QuestionListResponse,
+                model=model_name,
+                temperature=0.25
+            )
+            return structured_res.questions
+        except Exception as e:
+            logger.warning(
+                f"OpenAI Structured Output generation encountered error ({e}). "
+                "Falling back to standard completion & parser..."
+            )
+            raw_response = self.llm_client.generate_completion(
+                messages=messages,
+                model=model_name,
+                temperature=0.25
+            )
+            return parse_questions_from_response(raw_response)
 
     def generate_comprehensive_exam(
         self,
@@ -126,13 +140,26 @@ class ExamOrchestrator:
             exam_title=exam_title
         )
 
-        raw_response = self.llm_client.generate_completion(
-            messages=messages,
-            model=model_name,
-            temperature=0.2
-        )
-
-        questions = parse_questions_from_response(raw_response)
+        # Call local LM Studio model using OpenAI Structured Outputs
+        try:
+            structured_res = self.llm_client.generate_structured(
+                messages=messages,
+                response_format=QuestionListResponse,
+                model=model_name,
+                temperature=0.2
+            )
+            questions = structured_res.questions
+        except Exception as e:
+            logger.warning(
+                f"OpenAI Structured Output generation encountered error ({e}). "
+                "Falling back to standard completion & parser..."
+            )
+            raw_response = self.llm_client.generate_completion(
+                messages=messages,
+                model=model_name,
+                temperature=0.2
+            )
+            questions = parse_questions_from_response(raw_response)
         
         return PracticeExam(
             title=exam_title,
