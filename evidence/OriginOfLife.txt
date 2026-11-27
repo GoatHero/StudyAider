@@ -1,0 +1,257 @@
+Origin of Life
+- Life needs both dry land and (fresh) water to occur. With both requirements fulfilled, the amino and nucleic acids can be converted into tangible bacterial life. 
+- The oldest life on Earth is 3.5B years old with evidence showing it may be 3.8B. New study shows that fresh water and dry land occurred 4B years ago.
+- Seawater intrusion is a phenomenon where salty water encroaches under land.
+- Oldest preserved crystals are 4.4B years. 10% of them are 4B+ years.
+- Zircon is a mineral famed for its extreme resistance to weathering and alteration.
+- The zircon was examined to find the oxygen isotopic ratio (heavy to light oxygen), which is near constant for seawater and much lighter for fresh water. 
+- The faint young sun paradox consists of how the sun only had 70% of its current luminosity when Earth was born around 4.5B years ago and how the Earth had warm oceans and habitable environments as early as 4.4B years ago. 
+- Mineral-catalyzed chemical reactions in underwater hydrothermal systems can produce life.
+- Earth's 1st life is hypothesized to have been created from abiogenesis, where the building blocks were synthesized from abiotic reactions or brought here from meteorites. 
+- In an experiment simulating lightning in an early-Earth atmosphere, the production of amino acids was observed and those acids can be deposited into the ocean for life development. 
+- The 1st steps to making life was inorganic reactions to turn carbon dioxide into methane and dinitrogen into ammonia that may have occurred underwater. 
+- The evidence of abiotic reduction of dinitrogen have not found. 
+- The discovery of an unique nitrogen isotope signature in ammonium adds a missing piece of the origin of life puzzle. 
+
+Search for Life
+- Protocells emerge from the properties of molecules that make them up.
+- RNA can assemble from the precursors. 
+- Most biological complex molecules are polymers.     
+- Early protocells become more and more complex. Over time, it becomes more like life or what we call a cell.   
+- Exoplanets are planets beyond our solar systems.         
+- Characteristics of Life: Cell, Metabolism (Chemical Reaction), Homeostasis, Reproduction
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+Fermi Paradox
+- Fermi paradox, contradiction between the seemingly high likelihood for the emergence of extraterrestrial intelligence and the lack of evidence for its existence. The paradox has two broad forms: (1) Why has Earth not already been visited? and (2) Why is there no evidence for extraterrestrial intelligence at all? (Britannica)
+- The Fermi paradox emerged from a conversation between physicists Enrico Fermi, Edward Teller, Emil Konopinski, and Herbert York at Los Alamos in the summer of 1950 about flying saucers and the likelihood of faster-than-light interstellar travel. The conversation moved on to other subjects, but Fermi brought the discussion back to aliens with, as Teller put it, “the quite unexpected question ‘Where is everybody?’” 
+- York recalled that Fermi came up with three hypotheses: (1) interstellar travel was impossible; (2) if it was possible, alien civilizations had judged it not worth the effort; or (3) technological civilizations did not last long enough. Other hypotheses have posited that an interstellar civilization may not completely colonize the Galaxy or that interstellar civilizations may bypass the Sun, preferring to colonize near longer-lived low-mass stars.
+- Civilizations may just destroy themselves as soon as it is technologically feasible. 
+- The Drake equation and the concept of a "Great Filter" try to address this paradox, but the question remains unanswered.
+- They're out there, but we haven't found them yet
+	- Radio Silence: We might not be listening at the right frequencies or in the right way. Civilizations could communicate using methods we haven’t discovered yet, like neutrino beams or quantum entanglement.
+	- The Cosmic Timescale: Humanity has only been scanning the skies for a few decades — an eye blink in cosmic history. Advanced civilizations could rise and fall in cycles, missing each other in time.
+- They don't want to be found
+	- The Zoo Hypothesis: Aliens could be observing us like we observe animals in a nature reserve, choosing not to interfere.
+	- The Dark Forest Theory: Inspired by Liu Cixin’s sci-fi novel The Dark Forest, this idea suggests that intelligent species stay silent to avoid detection by potentially hostile civilizations.
+- Something prevents their expansion
+	- The Great Filter: This theory suggests that there is a nearly insurmountable barrier preventing civilizations from advancing. This could be at the stage of life’s emergence, intelligent life’s development, or a self-destructive phase like nuclear war or environmental collapse.
+	- Self-Limiting Civilizations: Advanced societies may become so technologically sophisticated that they lose interest in space expansion, opting for virtual realities or inward development.
+- Our search for extraterrestrial intelligence (SETI) continues, with new projects like the James Webb Space Telescope analyzing exoplanet atmospheres and advanced AI scanning for signals.
+
+Sources:  
+- https://www.britannica.com/science/Fermi-paradox
+- https://www.space.com/25325-fermi-paradox.html
+
+Early Evolution of Life
+- Role of collisions
+	- Brought things from outer space 
+	- Changed size of Earth
+- Volcanoes are crucial -> Heat
+
+Evolution
+- We are fish, not monkeys even if we evolved from monkeys.
+- Darwinian natural selection is a theory of evolution about the process in which an organism that best fit an environment survive and reproduce, while those that are less fit slowly die. 
+- 4BYA, there existed the single-celled organism that we all came from, which gave rise to other single-celled life and continued to evolve. 
+- 3BYA, multicellularity evolved and the first animals to develop a backbone are fish, which means that all vertebrates (including us) are fish.  
+- One fish linage came onto land and gave rise to the land animals. 
+- The David H. Koch Hall of Fossils: Deep Time aka Deep Time Hall depicts the variety of animals forms that appears and disappeared over time. 
+- In a population of living things, natural variations will occur and as a result, some will survive and reproduce better than others while passing on those traits. 
+	- Microevolution: Occurs within a species
+	- Macroevolution: Accumulate over time to produce new species and greater diversity
+- Czech Monk Gregor Mendel did an experiment on pea plants by breeding peas to try to figure out how heredity worked. He figured out that only some traits were inherited as discrete traits by different number of offspring. 
+- American biologist Thomas Hunt Morgan bred flies and in 1910, he bred a fly with white eyes and managed to breed that new trait into the parent population. He theorized that mutations were a source of variation in living things and natural selection acted on that variation. 
+- The founders of the field of population genetics, Ronald Aylmer Fisher, John Burdon Sanderson Haldane and Sewall Wright looked at natural selection mathematically and concluded that natural selection occurred slowly and uniformly in large populations. Wright worked on smaller and more isolated populations and discovered genetic drift, which is the frequency at which certain genes appear will sometimes change, by chance and randomly and that it had a greater effect in smaller populations rather than larger ones. 
+- Gene flow is the movement of genes between populations by way of migration. 
+- Biologist Theodosius Dobzhansky found that fly population in different countries seemed to be genetically different and weren't good at reproducing with each other. He theorized that mutations occur naturally and create variations that can stay regardless of if they are beneficial or neutral. If populations are isolated, the variations will remain within the single group without spreading to the rest of the species. 
+- The modern synthesis is a 20th-century framework that combines Charles Darwin’s theory of natural selection with Gregor Mendel’s laws of genetics.
+
+Human Evolution
+- Mutation and Selection are the two principles that have molded basically all life on Earth.
+- Random Mutation & Natural Selection
+- Humans have changed their environments so that it is much harder to die. 
+- For thousands of years, humans decided which traits are useful, which are passed on and which are not. 
+- DNA info is encoded in long chain of nucleotides, and natural mutations occur very rarely and randomly. 
+- Mutations can be sped up due to radiation and chemicals, but it was still up to chance. 
+- 1970s: Scientists exchanged chunks of DNA between species; Could control what was edited, but not where -> microbes that manufacture insulin; plants resistant to viruses; mice with human genes
+- CRISPR (Clustered Regularly-Interspaced Short Palindromes Repeats): cheap tool that could make a single change in 3 billion DNA bases; bacteria's immune system; Can cut any genetic sequence down into a single DNA needle 
+- Past infections are copied into pieces of RNA and loaded into a special protein (Cas9). If the same virus attacks, Cas9 will attack.
+- To repair every cell in a body, genetic modification has to be done at the earliest stages of the embryonic development, with those changes being passed on to the next generations. 
+
+DNA Structure & Function
+- Amino acids are tiny chemicals inside the body that are often referred to as the building blocks of life.
+- Amino acids live outside the nucleus in the cytoplasm to help DNA interact with the cytoplasm and convert the amino acids into proteins. 
+- Ribosomes are protein building machines. 
+- DNA creates RNA which creates protein, which goes on to form life. 
+- 1953: Published structure of DNA
+- Watson & Crick would take other data & looked + thought about it; Built models -> Came up with double helix
+	- Solved a lot of questions
+- Rosalind Franklin: Studied DNA Structure; Photo 51 (X-ray image of DNA)
+
+Gene Cell Division & Regulation
+- Polarity - 2 different ends
+- Polarity of DNA is 5' (5 prime) & 3' (3 prime).
+- Move 5' to 3' on newly synthesized strand
+- Exon have coding sequence. Intron (non-coding; important regulatory sequence) gets removed by spliceosome. 
+- Base Excision Repair
+- Nucleotide Excision Repair
+- Double strand break are most dangerous. Even one can cause cell death.
+- Homologous recombination relies on template.
+- Mitosis: Makes body cells
+- Interphase: Cells duplicate chromosomes
+- 92 chromatids
+- PMAT (Mitosis 1x & Meiosis 2x)
+- Prophase (Homologous pairs in Meiosis) -> Metaphase (Chromosomes line up in middle) -> Anaphase (Chromatids are pulled away and moved to opposite sides of the cell in Mitosis) -> Telophase
+- Diploid cell 
+- Regulatory protein (Positive/Negative Transcription Factor)
+- Operon: Fancy way of regulating genes; May involve enzymes; RNA polymerase (builder enzyme) -> Needed to start transcription; Needs Promoter section of DNA); Operator, Repressor, Lactose-Utilization Genes 
+- No lactose -> Repressor binds to operator
+- Lactose binds to repressor -> Repressor can't bind to operator
+
+Gene Regulation II
+- LacY is a permease, a channel that facilities lactose coming into the cell. 
+- Regulatory sequences on the DNA and the proteins that extract with them
+- Repressor: protein that interacts with DNA to regulate gene expression
+- Eukaryotes -> Think of multi-celled organisms
+- Different levels of DNA packing
+- DNA restricts access to parts of the chromosome
+- Most embryos start out as clusters as near identical cells. 
+- Animal skeletons reveal underlying structure of repeating segments.
+- Animals occasionally develop some segments in the wrong places. 
+- When doused fly embryos with chemicals and poisons, those flies had changes to their structure. 
+- Proposed that each segment of the fly was being directed to grow by a single gene. (Louis)
+- Some epigenetic mars are copied to daughter cells during cell division so may be inherited.
+- Human bodies have a natural way to turn on and off genes based on our environment.
+- Histone protein
+- Compress -> Cells can't access
+- Errors in the epigenetic process can lead to abnormal gene activity, cancers, metabolic problems and developmental disorders. 
+- Exogenous (outside origin) & endogenous (inside origin)
+- dsRNA -DICER-> siRNA (-20 bp) -> RISC (RNA-induced silencing complex)
+
+Genomics & Genetic Disease
+- Sanger Sequencing is foundation and gold standard of DNA sequencing. 
+- DNA polymerase lengthens strand according to DNA template. Once it reached a certain point, will not lengthen any longer. 
+- Read in order to give sequence of DNA
+- Human Genome Project: 2003 (85%) 
+- Next generation sequencing: One day to sequence an entire genome
+- Billions of strands get sequenced at once (NGs)
+- Human Genome Project -> Human Reference DNA
+- NGs can be used to sequence both DNA & RNA
+- PCR to increase library amount
+- Illumina -> Sequencing by Synthesis; Sequencing occurs on Flow Cell 
+- Library fragment amplified to form clusters 
+- Annealing Extension Melting
+- Reverse strands get cut and washed away, leaving forward strands
+- Fluorescent tag and terminator 
+- Project Encode
+	- Find understanding in human genome
+	- Switch genes on and off
+	- Hundreds of TB of raw data
+	- Understand why cells are difference from other cells
+	- Assign a biochemical function to 80% of human genome
+	- 3% that encode protein (human genome)
+	- Encode lets one find cell type associated with disease
+- Mikhail Neiman -> idea of using system of DNA to store whatever we wanted 
+- 2013 -> Computer data into synthetic data with 0 errors
+- Binary to DNA -> Use Algo that does translation (AT, CG)
+- DNA molecule can be 3 meters long stretched out
+- 1 gram DNA can store 215 PB of data
+- For the sex-chromosome abnormality Turner syndrome, an egg lacking a copy of X or Y chromosome can be fertilized by a sperm carrying a copy of the X chromosome. 
+- 0 Frequency increase from 1/1000 to 1/25 with parental age (Down syndrome characterized by)
+- One mutant copy is enough to give disease
+- Sex-linked disorders affect mostly males. 
+
+Human Genetics & Personalized Medicine
+- Added 200 million missing base pairs to map (human genome completed)
+- Genome = Human Blueprint
+- Humans are genetically 99% identical (1% - 3 million base pairs)
+- Precision medicine = Tailored treatment for patients 
+- Clinical data & biomarkers combine
+- 5Ps of Precision Medicine: Preventive, Personalized, Predictive, Participatory, Population-based
+- Biomarker: biological molecule that one can detect or measure; Give info about normal/abnormal condition
+- Pharmacogenomics: study of the way our body respond to medicine 
+	- Testing can identify variation in genes related to metabolizing and clearing medicine from body 
+- Clinomics: CS meets Bio
+- Oncogenes: Abnormally high levels on surfaces of many cancer cells, causing them to divide excessively in presence of epidermal growth factor 
+- Cancer Genome Atlas Project: New database being built to expand this one, too
+	- Using new technology, new algo, new tools
+	- Expanding to more cancers and to other -omics 
+- 12% of women will develop breast cancer in their lives. 
+- Dendritic cell (immune cell) digest cancer cell -> T-cell attack cancer
+
+Emerging Infectious Disease
+- Bacteria have mechanism that can save bits of DNA to 'remember' the invading virus. 
+- Frozen soft tissue and blood found in woolly mammoth preserved remains
+- Protein Structure Prediction Problem
+- Scale AI approach to solve other problems in biology
+- Mycelium
+- Antibiotics derived from bacteria or fungi 
+- Antimicrobials (meds that target bacteria, viruses and fungi)
+- Many pathogens have antimicrobial resistance.
+	- Antibiotic inactivation or modification (bacteria develop enzyme that destroy and inactive antimicrobials)
+	- Alteration of target or binding site (no binding site)
+	- Bypassing metabolic inhibition
+	- Preventing antibiotic accumulation (keep intracellular levels low) 
+
+Climate & Biomes
+- Every element has its role.
+- Ecology = Study of relations of organism to one another and their physical environment
+- Interdependence: survival of species is dependent on other living organism and nonliving components
+- Community: All interacting organism in an area
+- Level of Organization: Biosphere, Ecosystem, Community, Population, Organism
+- Biotic Factors: Living parts of the habitat
+- Abiotic Factors: Nonliving parts of the habitat
+- Niche: Role or job of a species within its environment
+- Generalists & Specialists
+- Biome: Where organisms have evolved similar techniques to adapt to conditions
+
+Productivity & Population Ecology
+- GPP & NPP
+- Glucose -> Plant biomass or Used in Respiration (Release energy for life process)
+- NPP: rate that energy -> biomass by photosynthesis producers
+- Remote sensing measures Earth and its features without making physical contact.
+- Passive remote sensing: measure natural energy/radiation 
+- Active remote sensing: Set out signals that interact with target of interest
+
+Ecosystems
+- Holistic complex systems approach is better at dealing with complex, dynamic systems 
+- Gaia Theory: All living organisms and inorganic surroundings adapted as a form of one giant system
+	- James Lovelock 
+	- Earth is regulating atmosphere
+	- Earth itself and life on earth has evolved together
+	- Critics: Theory violates scientific method; only ideas 
+	- Daisy World -> 'proof of concept' that living organisms could regulate planet's temperature
+- Competition is important for balance in ecosystem. 
+
+Predation, Parasitism & Mutualism 
+- Bats try to find moth by echolocation but moth found way to jam signal.
+- Hammerhead sharks use head shape to facilitate lightning fast movement in water. The vision from its eyes from the edge of its head can see nearly everything around them. 
+- Star nosed mole lives below ground surrounded by its prey. Each of its 22 feelers has thousands of sensory receptors. The mole is practically blind and presses its feelers into the ground to get a picture of its terrain. 
+- Great grey owl locates its prey by listening to movement below. Feathers around eye function like antenna. 
+- Abundance of red kangaroos in southern Australia 10-30x higher when dingo predators excluded
+- Removal of skunks from duck nesting areas in North Dakota dramatically improves hatchling survival
+- Commensalism: one species benefits while other neither benefits or is harmed
+	- Elephant Yam Flower (Witch of the Forest) -> Night time: Temp drops and flower heats up (10 degrees C) + stench of rotten flesh -> beetles search for warm decaying flesh but was tricked -> Slippery sides tumble beetles into center where there's no escape -> Unwilling helpers 
+	- 2nd night: Pollen fall and shower beetles -> Beetles can now go with rough side on the flowers -> Ensures pollination 
+
+Ecosystem Structure
+- Some ecosystems rely on one keystone species (Ex: wolves in Yellowstone, parrotfish in coral reefs).
+- Keystone species change in number can cause tropic cascade. 
+- Elephants = 'mega gardeners of the forest' 
+- Ecological sucession: Makeup of community changes over time 
+- Distrburances happen in ecosystems all the time
+- Succession types: Primary (organisms populate ecosystem for 1st time; Plants exclusively; Build or rebuilt soil; Long, long time), Secondary (first response after smaller disturbance; Different microclimate) 
+- Succession never stops
+- Advantage to desolate wastelands: No competition
+- Pioneer Species
+- Stochasticity/Randomness : Element of unpredictability
+
+Global Dilemma
+- Ecosystems are delicately balanced and requires specific interactions to maintain that balance. 
+- Edible plants amount affect herbivore population which affect carnivore population.
+- Species are introduced into ecosystems though natural factors although most are (accidently) done by humans. Some are deliberate. 
+- Fertilizer: Fixed nitrogen and phosphorus 
+- To be safe -> Farmers apply excess fertilizer
+- Nutrients get mixed with water -> Algal bloom
+- Dead Zones: Oxygen depletion in water
+- Global climate change
+	- Affects animal distribution

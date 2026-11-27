@@ -1,9 +1,4 @@
-# StudyForge: Local RAG Practice Exam Generator
-
-**StudyForge** is a privacy-first, local-AI application designed to turn your course materials—including **PDFs, PowerPoint slides, and photo/scan notes**—into high-yield practice exam questions using **LM Studio** and **Authority-Weighted Retrieval-Augmented Generation (RAG)**.
-
-Optimized specifically for **lower-end local hardware** (4GB–6GB VRAM GPUs or 8GB–16GB RAM CPU systems) using **Qwen 2.5 3B Instruct**.
-
+Made with AI assisted Code generation  
 ---
 
 ## Key Features

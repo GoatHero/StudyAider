@@ -77,7 +77,8 @@ def load_document(
 def load_directory(
     directory_path: Union[str, Path],
     default_tier: AuthorityTier = AuthorityTier.INSTRUCTOR,
-    lm_studio_url: Optional[str] = None
+    lm_studio_url: Optional[str] = None,
+    recursive: bool = False
 ) -> List[DocumentPage]:
     """
     Loads all supported documents from a directory.
@@ -87,8 +88,9 @@ def load_directory(
         raise NotADirectoryError(f"Directory not found: {dir_path}")
 
     all_pages: List[DocumentPage] = []
+    entries = dir_path.rglob("*") if recursive else dir_path.iterdir()
     supported_files = sorted([
-        f for f in dir_path.iterdir()
+        f for f in entries
         if f.is_file() and f.suffix.lower() in (PDF_EXTENSIONS | SLIDE_EXTENSIONS | IMAGE_EXTENSIONS | TEXT_EXTENSIONS)
         and not f.name.startswith(".") and ":Zone.Identifier" not in f.name
     ])

@@ -1,7 +1,3 @@
-"""
-Structured prompt templates for practice exam and targeted topic question generation.
-Specifically optimized for Qwen 2.5 3B Instruct to enforce strict JSON schemas and factual grounding.
-"""
 from typing import List, Dict, Any, Optional
 from src.exam.models import DocumentChunk, AuthorityTier
 

@@ -1,0 +1,156 @@
+{
+  "metadata": {
+    "timestamp": "20261127_151033",
+    "prompts_file": "/home/rhorling/Coding/IntroToAIFinalProject/test_prompts.txt",
+    "lm_studio_url": "http://localhost:1234/v1",
+    "model_used": "dry-run",
+    "dry_run": true,
+    "total_tests": 4,
+    "passed": 4,
+    "errors": 0
+  },
+  "ingestion": {
+    "biology": {
+      "scope": "biology",
+      "evidence_path": "/home/rhorling/Coding/IntroToAIFinalProject/evidence/OriginOfLife.txt",
+      "files_ingested": 1,
+      "total_pages": 1,
+      "total_chunks": 54,
+      "ingestion_seconds": 11.72,
+      "db_path": "/tmp/studyforge_test_dbs_asbz3bl9/biology.db"
+    }
+  },
+  "results": [
+    {
+      "test_case": {
+        "id": 1,
+        "scope": "biology",
+        "category": "exam_generation",
+        "mode": "exam",
+        "header": "Exam Generation with just Biology Notes",
+        "prompt": "3 Question exam generation",
+        "question_count": 3
+      },
+      "status": "PASS",
+      "latency_seconds": 0.0,
+      "questions": [],
+      "exam_title": null,
+      "error": null,
+      "dry_run_chunks_available": 54
+    },
+    {
+      "test_case": {
+        "id": 2,
+        "scope": "biology",
+        "category": "targeted_topic",
+        "mode": "drill",
+        "header": "Targeted topic question generation with biology notes",
+        "prompt": "Gene regulation",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 0.01,
+      "questions": [],
+      "exam_title": null,
+      "error": null,
+      "dry_run_top_sources": [
+        {
+          "source": "OriginOfLife.txt",
+          "page": 1,
+          "score": 0.863
+        },
+        {
+          "source": "OriginOfLife.txt",
+          "page": 1,
+          "score": 0.6646
+        },
+        {
+          "source": "OriginOfLife.txt",
+          "page": 1,
+          "score": 0.6128
+        },
+        {
+          "source": "OriginOfLife.txt",
+          "page": 1,
+          "score": 0.5989
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "id": 3,
+        "scope": "biology",
+        "category": "irrelevant_or_unsupportable",
+        "mode": "drill",
+        "header": "Unsupportable question generation with biology notes",
+        "prompt": "Life expectancy of zebras",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 0.01,
+      "questions": [],
+      "exam_title": null,
+      "error": null,
+      "dry_run_top_sources": [
+        {
+          "source": "OriginOfLife.txt",
+          "page": 1,
+          "score": 0.4442
+        },
+        {
+          "source": "OriginOfLife.txt",
+          "page": 1,
+          "score": 0.3804
+        },
+        {
+          "source": "OriginOfLife.txt",
+          "page": 1,
+          "score": 0.3379
+        },
+        {
+          "source": "OriginOfLife.txt",
+          "page": 1,
+          "score": 0.3312
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "id": 4,
+        "scope": "biology",
+        "category": "poorly_phrased",
+        "mode": "drill",
+        "header": "Poorly formated/phrased question with biology notes",
+        "prompt": "Usefulness of the sun",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 0.01,
+      "questions": [],
+      "exam_title": null,
+      "error": null,
+      "dry_run_top_sources": [
+        {
+          "source": "OriginOfLife.txt",
+          "page": 1,
+          "score": 0.4675
+        },
+        {
+          "source": "OriginOfLife.txt",
+          "page": 1,
+          "score": 0.413
+        },
+        {
+          "source": "OriginOfLife.txt",
+          "page": 1,
+          "score": 0.4012
+        },
+        {
+          "source": "OriginOfLife.txt",
+          "page": 1,
+          "score": 0.38
+        }
+      ]
+    }
+  ]
+}
