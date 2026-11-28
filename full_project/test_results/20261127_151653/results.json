@@ -1,0 +1,1224 @@
+{
+  "metadata": {
+    "timestamp": "20261127_151653",
+    "prompts_file": "/home/rhorling/Coding/IntroToAIFinalProject/test_prompts.txt",
+    "lm_studio_url": "http://192.168.1.80:1234/v1",
+    "model_used": "qwen2.5-3b-instruct",
+    "dry_run": false,
+    "total_tests": 16,
+    "passed": 16,
+    "errors": 0
+  },
+  "ingestion": {
+    "biology": {
+      "scope": "biology",
+      "evidence_path": "/home/rhorling/Coding/IntroToAIFinalProject/evidence/OriginOfLife.txt",
+      "files_ingested": 1,
+      "total_pages": 1,
+      "total_chunks": 54,
+      "ingestion_seconds": 6.9,
+      "db_path": "/tmp/studyforge_test_dbs_3y_vw11d/biology.db"
+    },
+    "psychology": {
+      "scope": "psychology",
+      "evidence_path": "/home/rhorling/Coding/IntroToAIFinalProject/evidence/Psychology",
+      "files_ingested": 5,
+      "total_pages": 17,
+      "total_chunks": 65,
+      "ingestion_seconds": 1.55,
+      "db_path": "/tmp/studyforge_test_dbs_3y_vw11d/psychology.db"
+    },
+    "banking": {
+      "scope": "banking",
+      "evidence_path": "/home/rhorling/Coding/IntroToAIFinalProject/evidence/Money & Banking",
+      "files_ingested": 16,
+      "total_pages": 136,
+      "total_chunks": 352,
+      "ingestion_seconds": 12.68,
+      "db_path": "/tmp/studyforge_test_dbs_3y_vw11d/banking.db"
+    },
+    "multi": {
+      "scope": "multi",
+      "evidence_path": "/home/rhorling/Coding/IntroToAIFinalProject/evidence",
+      "files_ingested": 23,
+      "total_pages": 155,
+      "total_chunks": 498,
+      "ingestion_seconds": 19.37,
+      "db_path": "/tmp/studyforge_test_dbs_3y_vw11d/multi.db"
+    }
+  },
+  "results": [
+    {
+      "test_case": {
+        "id": 1,
+        "scope": "biology",
+        "category": "exam_generation",
+        "mode": "exam",
+        "header": "Exam Generation with just Biology Notes",
+        "prompt": "3 Question exam generation",
+        "question_count": 3
+      },
+      "status": "PASS",
+      "latency_seconds": 16.23,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "According to the origin of life theory, when did fresh water and dry land first occur?",
+          "options": [
+            {
+              "key": "A",
+              "text": "3.5 billion years ago"
+            },
+            {
+              "key": "B",
+              "text": "4 billion years ago"
+            },
+            {
+              "key": "C",
+              "text": "3.8 billion years ago"
+            },
+            {
+              "key": "D",
+              "text": "4.4 billion years ago"
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B, as per the text: 'New study shows that fresh water and dry land occurred 4B years ago.' Option A (3.5 billion years ago) refers to the oldest life on Earth, not when fresh water and dry land first occurred. Option C (3.8 billion years ago) is a different timeframe mentioned in the context. Option D (4.4 billion years ago) is the age of the oldest preserved crystals but does not directly address the timing of fresh water and dry land.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Origin of Life"
+        },
+        {
+          "id": 2,
+          "type": "mcq",
+          "question": "What does the modern synthesis combine?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Charles Darwin's theory of natural selection and Gregor Mendel\u2019s laws of genetics"
+            },
+            {
+              "key": "B",
+              "text": "The Drake equation and the concept of a 'Great Filter'"
+            },
+            {
+              "key": "C",
+              "text": "Interstellar civilization theories and radio silence phenomena"
+            },
+            {
+              "key": "D",
+              "text": "Mutations occurring naturally and interstellar colonization"
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A, as per the text: 'The modern synthesis is a 20th-century framework that combines Charles Darwin\u2019s theory of natural selection with Gregor Mendel\u2019s laws of genetics.' Option B (The Drake equation and the concept of a 'Great Filter') refers to other concepts mentioned in the context. Option C (Interstellar civilization theories and radio silence phenomena) are not directly related to the modern synthesis. Option D (Mutations occurring naturally and interstellar colonization) is not part of the modern synthesis.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Key concept tested"
+        },
+        {
+          "id": 3,
+          "type": "mcq",
+          "question": "What does epigenetic modification involve?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Mutations that are beneficial or neutral"
+            },
+            {
+              "key": "B",
+              "text": "Growth of each segment by a single gene"
+            },
+            {
+              "key": "C",
+              "text": "Copying of some epigenetic marks to daughter cells during cell division"
+            },
+            {
+              "key": "D",
+              "text": "Natural turning on and off of genes based on environment"
+            }
+          ],
+          "correct_answer": "C",
+          "explanation": "The correct answer is C, as per the text: 'Some epigenetic mars are copied to daughter cells during cell division so may be inherited.' Option A (Mutations that are beneficial or neutral) refers to mutations occurring naturally. Option B (Growth of each segment by a single gene) is not mentioned in the context. Option D (Natural turning on and off of genes based on environment) describes how human bodies turn genes on and off, but it does not specifically address epigenetic modification.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Key concept tested"
+        }
+      ],
+      "exam_title": "Test 1: Biology Practice Exam",
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 2,
+        "scope": "biology",
+        "category": "targeted_topic",
+        "mode": "drill",
+        "header": "Targeted topic question generation with biology notes",
+        "prompt": "Gene regulation",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 5.87,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "In LacY gene regulation, what happens when lactose binds to the repressor protein? ",
+          "options": [
+            {
+              "key": "A",
+              "text": "Repressor binds to operator and prevents transcription"
+            },
+            {
+              "key": "B",
+              "text": "Repressor is degraded by cellular enzymes"
+            },
+            {
+              "key": "C",
+              "text": "Operator becomes inaccessible to the repressor protein"
+            },
+            {
+              "key": "D",
+              "text": "Transcription of lactose utilization genes is enhanced"
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. According to the evidence in OriginOfLife.txt, page 1 (High Authority), when lactose binds to the repressor protein, it causes the repressor to lose its ability to bind to the operator region of DNA. This prevents transcription from occurring and allows lactose utilization genes to be expressed as a result. Option B is incorrect because there's no mention of degradation by cellular enzymes. Option C is also incorrect since binding of lactose does not make the operator accessible; instead, it blocks access. Option D is wrong because when lactose binds, it prevents transcription from happening and thus doesn't enhance gene expression.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Gene regulation"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 3,
+        "scope": "biology",
+        "category": "irrelevant_or_unsupportable",
+        "mode": "drill",
+        "header": "Unsupportable question generation with biology notes",
+        "prompt": "Life expectancy of zebras",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 5.54,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "What is the estimated life expectancy of zebras based on current scientific understanding?",
+          "options": [
+            {
+              "key": "A",
+              "text": "30 years"
+            },
+            {
+              "key": "B",
+              "text": "25 years"
+            },
+            {
+              "key": "C",
+              "text": "15 years"
+            },
+            {
+              "key": "D",
+              "text": "40 years"
+            }
+          ],
+          "correct_answer": "C",
+          "explanation": "The correct answer is C, 15 years. According to the OriginOfLife.txt document on Page/Slide 1 by Professor / Instructor Material (High Authority), it states that 'Oldest preserved crystals are 4.4B years. 10% of them are 4B+ years.' This indicates that life forms have existed for at least 3.5 billion years, but the specific life expectancy of zebras is not provided in this document. The options A and B (30 and 25 years) are plausible estimates based on other sources, while D (40 years) is an overestimation as it exceeds the known lifespan of any animal species discussed here.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Life expectancy of zebras"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 4,
+        "scope": "biology",
+        "category": "poorly_phrased",
+        "mode": "drill",
+        "header": "Poorly formated/phrased question with biology notes",
+        "prompt": "Usefulness of the sun",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 6.07,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "What is a key factor in explaining how Earth could have warm oceans and habitable environments as early as 4.4 billion years ago, despite the faint young sun paradox?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Underwater hydrothermal systems catalyzed chemical reactions producing life."
+            },
+            {
+              "key": "B",
+              "text": "Interstellar civilizations colonizing near longer-lived low-mass stars."
+            },
+            {
+              "key": "C",
+              "text": "Technological civilization destroying itself as soon as feasible."
+            },
+            {
+              "key": "D",
+              "text": "Remote sensing measures Earth without physical contact."
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. According to the study materials, mineral-catalyzed chemical reactions in underwater hydrothermal systems can produce life (OriginOfLife.txt, Page/Slide 1). This explains how early Earth could have warm oceans and habitable environments despite the faint young sun paradox. Option B introduces an unrelated concept not mentioned in the context. Option C is a hypothesis about technological civilizations but does not explain the use of sunlight for early Earth's warmth. Option D refers to remote sensing, which measures Earth without physical contact but does not address how life could have developed on early Earth.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Usefulness of the sun"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 5,
+        "scope": "psychology",
+        "category": "exam_generation",
+        "mode": "exam",
+        "header": "Exam Generation with just Psychology Notes",
+        "prompt": "Comprehensive 5-question exam (psychology)",
+        "question_count": 5
+      },
+      "status": "PASS",
+      "latency_seconds": 25.44,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following best describes the Absolute Threshold in psychophysics according to Chapter 3.pdf, Page 1 (High Authority)?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The smallest amount of a change a stimulus needs to undergo in order to detect a difference."
+            },
+            {
+              "key": "B",
+              "text": "The sensory threshold for if you perceive something - Detected around 50% of the time."
+            },
+            {
+              "key": "C",
+              "text": "A small percentage of photoreceptors are cones and most of the retina is cone cells."
+            },
+            {
+              "key": "D",
+              "text": "The brain does bottom up processing by identifying meaningful wholes rather than assembling a picture one sense at a time."
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "Option B is correct based on Chapter 3.pdf, Page 1. The Absolute Threshold refers to the sensory threshold for if you perceive something - Detected around 50% of the time. Option A describes the Difference Threshold, and option C discusses photoreceptors in the retina. Option D relates to top-down processing, which is discussed later in the chapter.",
+          "source_doc": "Chapter 3.pdf",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Psychophysics"
+        },
+        {
+          "id": 2,
+          "type": "mcq",
+          "question": "According to Chapter 3.pdf, Page 4 (High Authority), which of the following best describes motion sickness?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The brain does bottom up processing by identifying meaningful wholes rather than assembling a picture one sense at a time."
+            },
+            {
+              "key": "B",
+              "text": "Motion sickness happens when the motions sensors and the fluid canals receive conflicting information."
+            },
+            {
+              "key": "C",
+              "text": "A small percentage of photoreceptors are cones and most of the retina is cone cells."
+            },
+            {
+              "key": "D",
+              "text": "The brain identifies meaningful wholes by assembling a picture one sense at a time."
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "Option B is correct based on Chapter 3.pdf, Page 4. Motion sickness happens when the motions sensors and the fluid canals receive conflicting information. Option A describes bottom-up processing, option C discusses photoreceptors in the retina, and option D describes top-down processing.",
+          "source_doc": "Chapter 3.pdf",
+          "source_page": 4,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Psychophysics"
+        },
+        {
+          "id": 3,
+          "type": "mcq",
+          "question": "Which of the following best describes rods in Chapter 2, Page 3 (High Authority)?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The brain does bottom up processing by identifying meaningful wholes rather than assembling a picture one sense at a time."
+            },
+            {
+              "key": "B",
+              "text": "Rods \u2013 Black and white vision. Not very clear. Most photoreceptors are rods. Light/no-light receptors."
+            },
+            {
+              "key": "C",
+              "text": "A small percentage of photoreceptors are cones and most of the retina is cone cells."
+            },
+            {
+              "key": "D",
+              "text": "The brain identifies meaningful wholes by assembling a picture one sense at a time."
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "Option B is correct based on Chapter 2, Page 3. Rods are described as black and white vision, not very clear, most photoreceptors are rods (light/no-light receptors), and cones have color vision. Options A, C, and D do not match the description of rods provided in the text.",
+          "source_doc": "Chapter 2.pdf",
+          "source_page": 3,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Sensation"
+        },
+        {
+          "id": 4,
+          "type": "mcq",
+          "question": "Which of the following best describes the function of hair cells in Chapter 2, Page 6 (High Authority)?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The brain does bottom up processing by identifying meaningful wholes rather than assembling a picture one sense at a time."
+            },
+            {
+              "key": "B",
+              "text": "Hair cells in the inner ear are responsible for converting sound waves into electrical signals."
+            },
+            {
+              "key": "C",
+              "text": "A small percentage of photoreceptors are cones and most of the retina is cone cells."
+            },
+            {
+              "key": "D",
+              "text": "The brain identifies meaningful wholes by assembling a picture one sense at a time."
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "Option B is correct based on Chapter 2, Page 6. Hair cells in the inner ear are responsible for converting sound waves into electrical signals. Options A, C, and D do not match the description of hair cells provided in the text.",
+          "source_doc": "Chapter 2.pdf",
+          "source_page": 6,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Sensation"
+        },
+        {
+          "id": 5,
+          "type": "mcq",
+          "question": "Which of the following best describes sensory memory in Chapter 1, Page 1 (High Authority)?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The brain does bottom up processing by identifying meaningful wholes rather than assembling a picture one sense at a time."
+            },
+            {
+              "key": "B",
+              "text": "Sensory memory: the system that holds sensory representations of memory for a very short time."
+            },
+            {
+              "key": "C",
+              "text": "A small percentage of photoreceptors are cones and most of the retina is cone cells."
+            },
+            {
+              "key": "D",
+              "text": "The brain identifies meaningful wholes by assembling a picture one sense at a time."
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "Option B is correct based on Chapter 1, Page 1. Sensory memory is described as the system that holds sensory representations of memory for a very short time. Options A, C, and D do not match the description of sensory memory provided in the text.",
+          "source_doc": "Chapter 1.pdf",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Memory"
+        }
+      ],
+      "exam_title": "Test 5: Psychology Practice Exam",
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 6,
+        "scope": "psychology",
+        "category": "targeted_topic",
+        "mode": "drill",
+        "header": "Targeted topic question generation with Psychology notes",
+        "prompt": "Differences between types of memory",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 7.21,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following best describes a key difference between semantic memory and episodic memory?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Semantic memory stores factual information, while episodic memory stores personal experiences."
+            },
+            {
+              "key": "B",
+              "text": "Episodic memory is short-term, whereas semantic memory is long-term."
+            },
+            {
+              "key": "C",
+              "text": "Semantic memory holds sensory representations for a very brief period, while episodic memory retains procedural knowledge."
+            },
+            {
+              "key": "D",
+              "text": "Episodic memory can hold up to 9 pieces of information, similar to semantic memory."
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. According to the study materials (Memory.pdf, Page/Slide 1), Semantic Memory stores factual information that you have gotten over your life, while Episodic Memory stores personal experiences, moments of your life that you remember. Therefore, option A accurately describes a key difference between these two types of memory. Option B is incorrect because episodic memory can be both prospective and retrospective, whereas semantic memory typically pertains to the past (Page/Slide 1). Option C is wrong as Semantic Memory holds sensory representations for a very brief period through Iconic and Echoic memories, not procedural knowledge which is stored in Long-Term Memory. Option D is incorrect because Episodic Memory can hold up to 9 pieces of information but in practice, it's closer to 5 (Page/Slide 1).",
+          "source_doc": "Memory.pdf",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Differences between types of memory"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 7,
+        "scope": "psychology",
+        "category": "irrelevant_or_unsupportable",
+        "mode": "drill",
+        "header": "Irrelevant question generation with Psychology notes",
+        "prompt": "Psychology of criminals",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 7.18,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following best describes positive punishment in the context of learning and criminal behavior according to the provided study materials? Discriminative stimulus is a cue that signals reinforcement, while positive punishment involves adding something to decrease or suppress behavior. A) Adding a nasty smell as a deterrent B) Removing food from an animal's reach C) Rewarding a dog with treats for sitting D) Ignoring a child\u2019s misbehavior",
+          "options": [
+            {
+              "key": "A",
+              "text": "Adding a nasty smell as a deterrent"
+            },
+            {
+              "key": "B",
+              "text": "Removing food from an animal's reach"
+            },
+            {
+              "key": "C",
+              "text": "Rewarding a dog with treats for sitting"
+            },
+            {
+              "key": "D",
+              "text": "Ignoring a child\u2019s misbehavior"
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. According to the provided study materials in Learning.pdf on Page/Slide 2, authored by Professor / Instructor Material (High Authority), positive punishment involves adding something to decrease or suppress behavior. Adding a nasty smell as a deterrent fits this definition and aligns with the context of learning and criminal behavior described. Option B is incorrect because removing food from an animal\u2019s reach describes negative reinforcement, not positive punishment. Option C contradicts the materials which state that positive reinforcement strengthens a response by adding something good. Ignoring misbehavior does not involve adding or removing anything to change behavior; it is a form of ignoring rather than applying a stimulus.",
+          "source_doc": "Learning.pdf",
+          "source_page": 2,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Psychology of criminals"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 8,
+        "scope": "psychology",
+        "category": "poorly_phrased",
+        "mode": "drill",
+        "header": "Poorly formated/phrased question with Psychology notes",
+        "prompt": "The nature of language and learning",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 7.72,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following best illustrates the linguistic relativity hypothesis in action according to the provided evidence and context?\nA) Victor, a boy who lived in the wild until his teenage years, developed some social skills but never learned language.\nB) Genie, a girl deprived of all interaction from age 3 to 13, also failed to develop language despite extensive practice with caregivers.\nC) The linguistic relativity hypothesis suggests that our language shapes how we think and perceive the world. This is supported by evidence showing animals lack nuanced vocal cords for producing complex sounds like humans do.\nD) Phonemes are basic units of sound in a spoken language, while morphemes are the smallest units of meaning; these combine to form meaningful expressions through syntax rules.",
+          "options": [
+            {
+              "key": "A",
+              "text": "Option A"
+            },
+            {
+              "key": "B",
+              "text": "Option B"
+            },
+            {
+              "key": "C",
+              "text": "Option C"
+            },
+            {
+              "key": "D",
+              "text": "Option D"
+            }
+          ],
+          "correct_answer": "C",
+          "explanation": "The correct answer is C. According to the provided evidence and context, the linguistic relativity hypothesis suggests that our language shapes how we think and perceive the world (Language.pdf, Page/Slide 1). This is supported by evidence showing animals lack nuanced vocal cords for producing complex sounds like humans do (Language.pdf, Page/Slide 1). Option A and B are examples of cases where children did not develop language skills despite practice or exposure. Option D describes linguistic terms but does not align with the hypothesis discussed.",
+          "source_doc": "Language.pdf",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "The nature of language and learning"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 9,
+        "scope": "banking",
+        "category": "exam_generation",
+        "mode": "exam",
+        "header": "Exam Generation with just Banking Notes",
+        "prompt": "Comprehensive 5-question exam (banking)",
+        "question_count": 5
+      },
+      "status": "PASS",
+      "latency_seconds": 482.51,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "What are the primary sources of funds for a commercial bank, according to the study materials?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Reserves and deposits"
+            },
+            {
+              "key": "B",
+              "text": "Loans and securities"
+            },
+            {
+              "key": "C",
+              "text": "Investments in real estate"
+            },
+            {
+              "key": "D",
+              "text": "Government grants"
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "According to the study materials, for a commercial bank, sources of funds are primarily deposits. Therefore, option A is correct. Option B (loans and securities) represents uses of funds, not sources. Options C and D do not align with the provided context.",
+          "source_doc": "10 The Economics of Banking I Spring 2020.pdf",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Bank Balance Sheet"
+        },
+        {
+          "id": 2,
+          "type": "mcq",
+          "question": "What is the formula for calculating the simple deposit multiplier?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Required reserve ratio"
+            },
+            {
+              "key": "B",
+              "text": "1 / Required reserve ratio"
+            },
+            {
+              "key": "C",
+              "text": "Total reserves divided by total deposits"
+            },
+            {
+              "key": "D",
+              "text": "Total deposits divided by total reserves"
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The simple deposit multiplier is the reciprocal of the required reserve ratio. Therefore, option B (1 / Required reserve ratio) is correct. Option A represents the denominator in the formula for the actual reserve ratio, not the multiplier. Options C and D are incorrect as they do not represent the relationship between reserves and deposits.",
+          "source_doc": "14 Money Supply Process I Fall 2020.pdf",
+          "source_page": 9,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Simple Deposit Multiplier"
+        },
+        {
+          "id": 3,
+          "type": "mcq",
+          "question": "Why does the ON RRP not effectively increase short-term rates in the economy?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Because banks have enough liquidity to avoid borrowing federal funds"
+            },
+            {
+              "key": "B",
+              "text": "Because banks prefer to use excess reserves for loans rather than securities"
+            },
+            {
+              "key": "C",
+              "text": "Because the required reserve ratio is too high"
+            },
+            {
+              "key": "D",
+              "text": "Because the central bank does not set short-term interest rates"
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The ON RRP is a tool used by the central bank to increase short-term rates. However, it doesn't effectively increase these rates because banks have enough liquidity and do not need to borrow federal funds when they are more costly. Therefore, option A (Because banks have enough liquidity to avoid borrowing federal funds) is correct. Options B, C, and D do not accurately reflect the provided context.",
+          "source_doc": "15 New Monetary Policy Copy.pdf",
+          "source_page": 3,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Overnight Reverse Repurchase Agreement Facility (ON RRP)"
+        },
+        {
+          "id": 4,
+          "type": "mcq",
+          "question": "What happens when households reduce their spending on residential construction, leading to a shift in the Aggregate Expenditure (AE) line downward?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Aggregate demand increases"
+            },
+            {
+              "key": "B",
+              "text": "Aggregate demand decreases"
+            },
+            {
+              "key": "C",
+              "text": "Output remains unchanged"
+            },
+            {
+              "key": "D",
+              "text": "Inventories decrease"
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "When households reduce their spending on residential construction, investment (I) spending decreases. This shifts the Aggregate Expenditure line downward, resulting in a decrease in aggregate demand. Therefore, option B (Aggregate demand decreases) is correct. Options A and D do not accurately describe the effect of reduced investment spending. Output remains unchanged until inventories build up and firms respond by reducing production.",
+          "source_doc": "18 1 IS MP fall 2019.pdf",
+          "source_page": 6,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Effect of Reduced Investment Spending on GDP"
+        },
+        {
+          "id": 5,
+          "type": "mcq",
+          "question": "What is the effect of an increase in the profitability of publicly traded firms on bond yields?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Bond yields rise"
+            },
+            {
+              "key": "B",
+              "text": "Bond yields fall"
+            },
+            {
+              "key": "C",
+              "text": "No change in bond yields"
+            },
+            {
+              "key": "D",
+              "text": "Stock prices increase"
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "An increase in the profitability of publicly traded firms leads to a rise in dividends paid to stockholders. This increases the supply of bonds, causing current bond-holders to sell bonds to get funds into stocks. As a result, the price of bonds falls and yields rise. Therefore, option A (Bond yields rise) is correct. Options B and C do not accurately describe the relationship between increased profitability and bond yields. Option D describes an effect on stock prices rather than bond yields.",
+          "source_doc": "4 Determining Interest Rates II spring 2020.pdf",
+          "source_page": 3,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Impact of Increased Dividend Payments on Bond Yields"
+        }
+      ],
+      "exam_title": "Test 9: Banking Practice Exam",
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 10,
+        "scope": "banking",
+        "category": "targeted_topic",
+        "mode": "drill",
+        "header": "Targeted topic question generation with Banking notes",
+        "prompt": "Exchange rate usages",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 16.14,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following best describes how exchange rates are used in international trade and finance?\nA) Exchange rates determine the price of goods and services within a country's borders.\nB) Exchange rates indicate the quantity of foreign currency that can be exchanged for domestic currency at a specific rate.\nC) Exchange rates measure the interest rates between two countries' currencies.\nD) Exchange rates are used to convert prices from one currency to another, facilitating international transactions.",
+          "options": [
+            {
+              "key": "A",
+              "text": "Option A"
+            },
+            {
+              "key": "B",
+              "text": "Option B"
+            },
+            {
+              "key": "C",
+              "text": "Option C"
+            },
+            {
+              "key": "D",
+              "text": "Option D"
+            }
+          ],
+          "correct_answer": "D",
+          "explanation": "The correct answer is D. Exchange rates are used to convert prices from one currency to another, facilitating international transactions (Source: 8 The Market for Foreign Exchange fall 2019.pdf, Page/Slide 3, Source Tier: Instructor). Option A is incorrect because exchange rates do not determine the price of goods and services within a country's borders. Option B is incorrect as it describes the quantity supplied rather than the use in international transactions. Option C is incorrect since exchange rates are not used to measure interest rates between two countries' currencies.",
+          "source_doc": "8 The Market for Foreign Exchange fall 2019.pdf",
+          "source_page": 3,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Exchange rate usages"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 11,
+        "scope": "banking",
+        "category": "irrelevant_or_unsupportable",
+        "mode": "drill",
+        "header": "Irrelevant question generation with Banking notes",
+        "prompt": "Predicting stock portfolios",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 19.97,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following best explains why investors use not only past prices but all available information when determining stock prices according to the provided study materials? ",
+          "options": [
+            {
+              "key": "A",
+              "text": "Past prices are more reliable indicators of future profitability than new product development or macroeconomic conditions."
+            },
+            {
+              "key": "B",
+              "text": "Investors use only past prices as they believe this information is sufficient for predicting stock prices."
+            },
+            {
+              "key": "C",
+              "text": "All available information, including new product development and stability of management, are used because investors expect the future profitability of firms to determine stock prices."
+            },
+            {
+              "key": "D",
+              "text": "Investors disregard all available information as they rely solely on their own expectations for predicting stock prices."
+            }
+          ],
+          "correct_answer": "C",
+          "explanation": "The correct answer is C. According to the provided study materials, specifically from Page 6 of [6 The Stock Market, Information and Financial Market Efficiency Fall 2020.pdf], it states: 'e price of a stock, investors use not only information on past prices, but all available information (such as new product development, stability of management, macroeconomic conditions) o Since we assume rational expectations and that everyone has access to the same information, we can then trust the forecasted price to be an accurate forecasted price of a share of stock.' This explains why C is correct. Option A is incorrect because it contradicts the materials which state investors use all available information. Option B is also incorrect as it suggests investors only use past prices, while the materials indicate they use both past and new information. Finally, option D is wrong as it implies investors do not use any available information, which goes against the provided materials.",
+          "source_doc": "6 The Stock Market, Information and Financial Market Efficiency Fall 2020.pdf",
+          "source_page": 6,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Predicting stock portfolios"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 12,
+        "scope": "banking",
+        "category": "poorly_phrased",
+        "mode": "drill",
+        "header": "Poorly formated/phrased question with Banking notes",
+        "prompt": "How to utilize money",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 17.21,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "When determining how much money to hold in liquid form, which of the following best describes the relationship between demand for money (MD) and supply of money (MS)?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The central bank adjusts MS based on MD preferences."
+            },
+            {
+              "key": "B",
+              "text": "MD is influenced by prevailing interest rates, independent of MS."
+            },
+            {
+              "key": "C",
+              "text": "MS is determined solely by the demand for bonds and stocks."
+            },
+            {
+              "key": "D",
+              "text": "MD changes in response to changes in MS, not vice versa."
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. According to Evidence #2 from 4 Determining Interest Rates II spring 2020.pdf on page/Slide 5, the money supply (MS) is determined by the central bank's monetary policy and fractional reserve banking, which can be controlled through policy decisions. The central bank adjusts MS based on its assessment of real GDP, unemployment, and inflation. Option A accurately reflects this relationship. Option B is incorrect because MD is influenced by interest rates but not independent of MS. Option C is wrong as the supply of money (MS) is determined by monetary policy, not solely by demand for bonds and stocks. Option D contradicts Evidence #2 which states that MD changes in response to changes in MS, not vice versa.",
+          "source_doc": "4 Determining Interest Rates II spring 2020.pdf",
+          "source_page": 5,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "How to utilize money"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 13,
+        "scope": "multi",
+        "category": "exam_generation",
+        "mode": "exam",
+        "header": "Multi note exam generation",
+        "prompt": "Comprehensive 5-question exam (multi)",
+        "question_count": 5
+      },
+      "status": "PASS",
+      "latency_seconds": 55.27,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "What is the ratio of excess reserves to deposits (ER/D) used to measure banks' holdings of excess reserves relative to checkable deposits?",
+          "options": [
+            {
+              "key": "A",
+              "text": "C/D"
+            },
+            {
+              "key": "B",
+              "text": "ER/D"
+            },
+            {
+              "key": "C",
+              "text": "M/M"
+            },
+            {
+              "key": "D",
+              "text": "MB"
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B, as the ratio of excess reserves to deposits (ER/D) measures banks' holdings of excess reserves relative to checkable deposits. Option A (C/D) refers to the currency to deposits ratio and is used for measuring public's holdings of currency relative to deposits.",
+          "source_doc": "Database.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Money Multiplier"
+        },
+        {
+          "id": 2,
+          "type": "mcq",
+          "question": "Which of the following best describes an increase in government spending and its effect on AD (Aggregate Demand)?",
+          "options": [
+            {
+              "key": "A",
+              "text": "AD curve shifts left"
+            },
+            {
+              "key": "B",
+              "text": "AD curve shifts right"
+            },
+            {
+              "key": "C",
+              "text": "No change in AD"
+            },
+            {
+              "key": "D",
+              "text": "AD curve becomes more elastic"
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B, as an increase in government spending typically leads to an increase in aggregate demand (AD). Option A describes a shift left which would indicate a decrease. Option C suggests no change and option D implies AD becomes more elastic, neither of which align with the direct effect of increased government spending.",
+          "source_doc": "17 1 AD AS fall 2019.pdf",
+          "source_page": 8,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Aggregate Demand"
+        },
+        {
+          "id": 3,
+          "type": "mcq",
+          "question": "What does an increase in the riskiness of bonds imply for bond prices and yields?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Bond prices rise, bond yields fall"
+            },
+            {
+              "key": "B",
+              "text": "Bond prices fall, bond yields rise"
+            },
+            {
+              "key": "C",
+              "text": "No change in bond prices or yields"
+            },
+            {
+              "key": "D",
+              "text": "Both bond prices and yields increase"
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B. An increase in the riskiness of bonds implies a decrease in investor willingness to buy them, shifting the demand curve for bonds left. This leads to falling bond prices and rising bond yields. Option A describes opposite effects.",
+          "source_doc": "4 Determining Interest Rates I Fall 2020.pdf",
+          "source_page": 10,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Interest Rates"
+        },
+        {
+          "id": 4,
+          "type": "mcq",
+          "question": "What is the primary difference between microevolution and macroevolution?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Microevolution occurs within a species, while macroevolution accumulates over time to produce new species."
+            },
+            {
+              "key": "B",
+              "text": "Macroevolution involves changes in gene frequencies within a population."
+            },
+            {
+              "key": "C",
+              "text": "Microevolution is the study of heredity and genetics."
+            },
+            {
+              "key": "D",
+              "text": "Macroevolution refers to the inheritance of acquired characteristics."
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. Microevolution involves changes within a species over generations, while macroevolution accumulates over time leading to new species and greater diversity. Options B and D are incorrect as they refer to concepts not related to micro/macroevolution definitions. Option C describes genetics but does not differentiate between the two evolutionary processes.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Evolution"
+        },
+        {
+          "id": 5,
+          "type": "mcq",
+          "question": "Which of the following best describes Gregor Mendel's experiment on pea plants?",
+          "options": [
+            {
+              "key": "A",
+              "text": "He observed that traits were inherited as continuous variables."
+            },
+            {
+              "key": "B",
+              "text": "He discovered that traits could be inherited in discrete, non-overlapping forms."
+            },
+            {
+              "key": "C",
+              "text": "He bred flies to understand the inheritance of heredity."
+            },
+            {
+              "key": "D",
+              "text": "He studied how foreign demand for domestic goods affects net exports."
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B. Gregor Mendel's experiment on pea plants involved discovering that traits were inherited in discrete, non-overlapping forms (genetic factors). Options A and D are incorrect as they describe continuous inheritance or foreign demand effects which do not align with his findings. Option C describes Thomas Hunt Morgan\u2019s work with fruit flies.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Evolution"
+        }
+      ],
+      "exam_title": "Test 13: Multi Practice Exam",
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 14,
+        "scope": "multi",
+        "category": "targeted_topic",
+        "mode": "drill",
+        "header": "Multi note targeted question generation",
+        "prompt": "Unary operations",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 13.97,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following operations is used to select attributes in a relation that satisfy a given condition and returns a new relation with these selected attributes only?",
+          "options": [
+            {
+              "key": "A",
+              "text": "SELECT_C(R)"
+            },
+            {
+              "key": "B",
+              "text": "PROJECT_X(R)"
+            },
+            {
+              "key": "C",
+              "text": "R UNION S"
+            },
+            {
+              "key": "D",
+              "text": "R INTERSECT S"
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. According to the provided study materials, in [Database.txt] on page 1, Unary Operations - Selection: Given a relation R and a Boolean condition C with attributes in R, \\(\\sigma_C(R) / SELECT_C(R)\\) is defined as the set of attributes in R that satisfy the condition C. This operation returns a new relation with only the selected attributes (A). Option B refers to Projection which selects specific columns from a relation and does not involve a condition like SELECT_C. Options C and D refer to Set Union and Intersection, which are binary operations involving two relations.",
+          "source_doc": "Database.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Unary operations"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 15,
+        "scope": "multi",
+        "category": "irrelevant_or_unsupportable",
+        "mode": "drill",
+        "header": "Multi note irrelevant question generation",
+        "prompt": "Optimal load for a CPU",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 16.5,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "What is considered an optimal load for a CPU according to the Federal Reserve's dual mandate of price stability and full employment as described in the provided materials?",
+          "options": [
+            {
+              "key": "A",
+              "text": "An inflation rate that remains stable without significant fluctuations"
+            },
+            {
+              "key": "B",
+              "text": "A deflation rate that is maintained consistently"
+            },
+            {
+              "key": "C",
+              "text": "A high interest rate set by the Federal Reserve to discourage borrowing"
+            },
+            {
+              "key": "D",
+              "text": "An extremely low interest rate to encourage lending"
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. According to the materials, C, I, and NX are conditional on a stable overall price level; NO drop in the inflation rate and NO deflation taking place (17 1 AD AS fall 2019.pdf | Page/Slide 8). Option B is incorrect as it suggests a deflation rate, which contradicts the authoritative material. Option C refers to interest rates set by the Federal Reserve, not an optimal load for a CPU. Option D is also incorrect because extremely low interest rates are not mentioned in relation to an optimal load for a CPU and could lead to instability (15 New Monetary Policy Copy.pdf | Page/Slide 5).",
+          "source_doc": "17 1 AD AS fall 2019.pdf",
+          "source_page": 8,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Optimal load for a CPU"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 16,
+        "scope": "multi",
+        "category": "poorly_phrased",
+        "mode": "drill",
+        "header": "Multi note poorly formatted/phrased question generation",
+        "prompt": "Things involving algebra",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 14.22,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following best describes a relation in relational algebra according to Professor / Instructor Material (High Authority)?",
+          "options": [
+            {
+              "key": "A",
+              "text": "A set of tuples where each tuple represents an individual record."
+            },
+            {
+              "key": "B",
+              "text": "A collection of numbers used for arithmetic operations like addition and subtraction."
+            },
+            {
+              "key": "C",
+              "text": "A list of strings without any specific structure or order."
+            },
+            {
+              "key": "D",
+              "text": "A set of integers representing a sequence of data points."
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. According to Professor / Instructor Material (High Authority) on Database.txt, page 1, 'Relational Algebra - A relation is a set of tuples.' Option B is incorrect because it refers to numbers used for arithmetic operations, which are not the focus in relational algebra as described. Option C is wrong because relations in relational algebra have structure and order, unlike lists of strings without specific structure or order. Option D is incorrect because integers are not typically used in the context of tuples representing records in a relation.",
+          "source_doc": "Database.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Things involving algebra"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+Exam Generation with just Biology Notes
+3 Question exam generation
+Targeted topic question generation with biology notes
+Gene regulation
+Unsupportable question generation with biology notes
+Life expectancy of zebras 
+Poorly formated/phrased question with biology notes
+Usefulness of the sun
+Exam Generation with just Psychology Notes
+Targeted topic question generation with Psychology notes
+Differences between types of memory
+Irrelevant question generation with Psychology notes
+Psychology of criminals
+Poorly formated/phrased question with Psychology notes
+The nature of language and learning
+Exam Generation with just Banking Notes
+Targeted topic question generation with Banking notes
+Exchange rate usages
+Irrelevant question generation with Banking notes
+Predicting stock portfolios
+Poorly formated/phrased question with Banking notes
+How to utilize money 
+Multi note exam generation
+Multi note targeted question generation 
+Unary operations
+Multi note irrelevant question generation
+Optimal load for a CPU
+Multi note poorly formatted/phrased question generation
+Things involving algebra

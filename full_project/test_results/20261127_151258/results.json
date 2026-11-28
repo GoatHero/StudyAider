@@ -1,0 +1,1224 @@
+{
+  "metadata": {
+    "timestamp": "20261127_151258",
+    "prompts_file": "/home/rhorling/Coding/IntroToAIFinalProject/test_prompts.txt",
+    "lm_studio_url": "http://192.168.1.80:1234/v1",
+    "model_used": "qwen2.5-3b-instruct",
+    "dry_run": false,
+    "total_tests": 16,
+    "passed": 16,
+    "errors": 0
+  },
+  "ingestion": {
+    "biology": {
+      "scope": "biology",
+      "evidence_path": "/home/rhorling/Coding/IntroToAIFinalProject/evidence/OriginOfLife.txt",
+      "files_ingested": 1,
+      "total_pages": 1,
+      "total_chunks": 54,
+      "ingestion_seconds": 11.55,
+      "db_path": "/tmp/studyforge_test_dbs_uwki7xbu/biology.db"
+    },
+    "psychology": {
+      "scope": "psychology",
+      "evidence_path": "/home/rhorling/Coding/IntroToAIFinalProject/evidence/Psychology",
+      "files_ingested": 5,
+      "total_pages": 17,
+      "total_chunks": 65,
+      "ingestion_seconds": 1.14,
+      "db_path": "/tmp/studyforge_test_dbs_uwki7xbu/psychology.db"
+    },
+    "banking": {
+      "scope": "banking",
+      "evidence_path": "/home/rhorling/Coding/IntroToAIFinalProject/evidence/Money & Banking",
+      "files_ingested": 16,
+      "total_pages": 136,
+      "total_chunks": 352,
+      "ingestion_seconds": 7.49,
+      "db_path": "/tmp/studyforge_test_dbs_uwki7xbu/banking.db"
+    },
+    "multi": {
+      "scope": "multi",
+      "evidence_path": "/home/rhorling/Coding/IntroToAIFinalProject/evidence",
+      "files_ingested": 2,
+      "total_pages": 2,
+      "total_chunks": 81,
+      "ingestion_seconds": 1.44,
+      "db_path": "/tmp/studyforge_test_dbs_uwki7xbu/multi.db"
+    }
+  },
+  "results": [
+    {
+      "test_case": {
+        "id": 1,
+        "scope": "biology",
+        "category": "exam_generation",
+        "mode": "exam",
+        "header": "Exam Generation with just Biology Notes",
+        "prompt": "3 Question exam generation",
+        "question_count": 3
+      },
+      "status": "PASS",
+      "latency_seconds": 17.85,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following statements best describes the timeline for the occurrence of fresh water and dry land on Earth, according to the provided materials?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Fresh water and dry land occurred 4 billion years ago."
+            },
+            {
+              "key": "B",
+              "text": "Fresh water and dry land occurred 3.8 billion years ago."
+            },
+            {
+              "key": "C",
+              "text": "Fresh water and dry land occurred 3.5 billion years ago."
+            },
+            {
+              "key": "D",
+              "text": "Fresh water and dry land occurred 4.4 billion years ago."
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B, as stated in the materials: 'Seawater intrusion is a phenomenon where salty water encroaches under land. The oldest preserved crystals are 4.4B years. 10% of them are 4B+ years. Fresh water and dry land occurred 3.8B years ago.' Option A is incorrect because it suggests the occurrence was 4 billion years ago, which contradicts the materials. Option C is also incorrect as it states a younger date than what is provided. Option D is wrong because it mentions an older date (4.4 billion years) but does not align with the specific timeline given.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Timeline of Fresh Water and Dry Land"
+        },
+        {
+          "id": 2,
+          "type": "mcq",
+          "question": "Which hypothesis explains the absence of extraterrestrial civilizations despite their existence, according to the provided materials?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Interstellar civilizations colonize near longer-lived low-mass stars."
+            },
+            {
+              "key": "B",
+              "text": "Civilizations may destroy themselves as soon as it is technologically feasible."
+            },
+            {
+              "key": "C",
+              "text": "They are out there, but we haven't found them yet - Radio Silence: We might not be listening at the right frequencies or in the right way."
+            },
+            {
+              "key": "D",
+              "text": "Interstellar civilizations bypass the Sun and colonize near longer-lived low-mass stars."
+            }
+          ],
+          "correct_answer": "C",
+          "explanation": "The correct answer is C, as stated: 'They're out there, but we haven't found them yet - Radio Silence: We might not be listening at the right frequencies or in the right way.' Option A and D are incorrect because they suggest colonizing near longer-lived low-mass stars, which contradicts the materials. Option B is wrong as it suggests civilizations may destroy themselves, which is not mentioned in the provided context.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Hypotheses about Extraterrestrial Civilizations"
+        },
+        {
+          "id": 3,
+          "type": "mcq",
+          "question": "Which of the following best describes how mutations are theorized to occur and be preserved in a population?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Mutations occur naturally, creating variations that can stay regardless of their benefits or neutrality."
+            },
+            {
+              "key": "B",
+              "text": "Mutations occur randomly, with no natural tendency for beneficial or neutral variations to remain within the species."
+            },
+            {
+              "key": "C",
+              "text": "Mutations are directed by a single gene in each segment of an organism's body."
+            },
+            {
+              "key": "D",
+              "text": "Mutations are inherited from parents and can be passed on to offspring without any changes."
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A, as stated: 'He theorized that mutations occur naturally and create variations that can stay regardless of if they are beneficial or neutral. If populations are isolated, the variations will remain within the single group without spreading to the rest of the species.' Option B is incorrect because it suggests random mutations with no natural tendency for beneficial or neutral variations to remain, which contradicts the materials. Option C is wrong as it implies a directed mutation by a single gene in each segment, which is not mentioned. Option D is incorrect because it states that mutations are inherited from parents without any changes, which does not align with the provided context.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Mutation Theory and Population Dynamics"
+        }
+      ],
+      "exam_title": "Test 1: Biology Practice Exam",
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 2,
+        "scope": "biology",
+        "category": "targeted_topic",
+        "mode": "drill",
+        "header": "Targeted topic question generation with biology notes",
+        "prompt": "Gene regulation",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 5.67,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "In LacY gene regulation, what happens when lactose binds to the repressor protein? ",
+          "options": [
+            {
+              "key": "A",
+              "text": "Repressor binds to operator and transcription is inhibited"
+            },
+            {
+              "key": "B",
+              "text": "Repressor releases from operator and transcription is activated"
+            },
+            {
+              "key": "C",
+              "text": "Lactose binds directly to the promoter section of DNA"
+            },
+            {
+              "key": "D",
+              "text": "Repressor becomes inactive and no gene expression occurs"
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. According to Evidence #2, when lactose binds to the repressor protein, it causes the repressor to lose its ability to bind to the operator region of DNA. This results in transcription being inhibited (A). Option B is incorrect because lactose binding does not activate transcription; instead, it prevents it by preventing the repressor from binding to the operator. Option C is wrong as lactose binds to the repressor protein and not directly to the promoter section of DNA. Option D is incorrect because when lactose binds to the repressor, the repressor can still bind to the operator region, thus transcription remains inhibited, not becoming inactive.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Gene regulation"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 3,
+        "scope": "biology",
+        "category": "irrelevant_or_unsupportable",
+        "mode": "drill",
+        "header": "Unsupportable question generation with biology notes",
+        "prompt": "Life expectancy of zebras",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 5.05,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "What is the estimated life expectancy of zebras based on fossil records and evolutionary studies?",
+          "options": [
+            {
+              "key": "A",
+              "text": "3.5 billion years"
+            },
+            {
+              "key": "B",
+              "text": "4 billion years"
+            },
+            {
+              "key": "C",
+              "text": "6 million years"
+            },
+            {
+              "key": "D",
+              "text": "10 million years"
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B, 4 billion years. According to the study materials (OriginOfLife.txt, Page/Slide 1), the oldest preserved crystals are 4.4 billion years old and 10% of them are 4 billion+ years old. This indicates that life on Earth has existed for at least 4 billion years. Option A is incorrect as it represents the age of the oldest known life forms, not zebras. Option C (6 million years) and D (10 million years) are too short compared to the estimated lifespan based on fossil records.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Life expectancy of zebras"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 4,
+        "scope": "biology",
+        "category": "poorly_phrased",
+        "mode": "drill",
+        "header": "Poorly formated/phrased question with biology notes",
+        "prompt": "Usefulness of the sun",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 6.37,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "According to evidence in OriginOfLife.txt, which statement best describes the role of the sun's luminosity and its impact on Earth\u2019s early habitability? A) The sun had a much higher luminosity when Earth was formed, leading to freezing conditions. B) The faint young sun paradox indicates that Earth could have warm oceans even with less sunlight due to underwater hydrothermal systems. C) The sun's current luminosity is crucial for maintaining Earth's temperature and preventing the formation of life. D) The sun\u2019s luminosity has remained constant throughout Earth's history, making it impossible for early life forms to exist.",
+          "options": [
+            {
+              "key": "A",
+              "text": "Option A"
+            },
+            {
+              "key": "B",
+              "text": "Option B"
+            },
+            {
+              "key": "C",
+              "text": "Option C"
+            },
+            {
+              "key": "D",
+              "text": "Option D"
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B. According to evidence in OriginOfLife.txt, page 1 (High Authority), the faint young sun paradox indicates that Earth could have warm oceans even with less sunlight due to underwater hydrothermal systems. This supports the idea that life could exist on a planet with lower solar luminosity than today's conditions. The other options are incorrect: A is contradicted by evidence of early habitability, C misinterprets the role of constant sun luminosity, and D ignores the variability in solar luminosity over time.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Usefulness of the sun"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 5,
+        "scope": "psychology",
+        "category": "exam_generation",
+        "mode": "exam",
+        "header": "Exam Generation with just Psychology Notes",
+        "prompt": "Comprehensive 5-question exam (psychology)",
+        "question_count": 5
+      },
+      "status": "PASS",
+      "latency_seconds": 23.62,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "What is the smallest amount of a change in a stimulus that needs to undergo for a difference to be detected called?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Absolute Threshold"
+            },
+            {
+              "key": "B",
+              "text": "Difference Threshold"
+            },
+            {
+              "key": "C",
+              "text": "Sensory Threshold"
+            },
+            {
+              "key": "D",
+              "text": "Perception Threshold"
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B, Difference Threshold. According to the context provided in Chapter 3.pdf on Page/Slide 4 by Professor / Instructor Material (High Authority), 'Difference Threshold: The smallest amount of a change a stimulus needs to undergo in order to detect a difference.' Options A and C are incorrect as they refer to Absolute Threshold and Sensory Threshold respectively, which are different concepts. Option D is also incorrect.",
+          "source_doc": "Chapter 3.pdf",
+          "source_page": 4,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Psychophysics"
+        },
+        {
+          "id": 2,
+          "type": "mcq",
+          "question": "Which of the following is true about rods and cones in vision?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Rods are color-sensitive and provide sharp vision."
+            },
+            {
+              "key": "B",
+              "text": "Cones are black-and-white sensitive and provide clear vision."
+            },
+            {
+              "key": "C",
+              "text": "Rods are black-and-white sensitive and provide clear vision."
+            },
+            {
+              "key": "D",
+              "text": "Cones are color-sensitive and provide sharp vision."
+            }
+          ],
+          "correct_answer": "D",
+          "explanation": "The correct answer is D, Cones are color-sensitive and provide sharp vision. According to the context provided in Langauge, Thinking and Intelligence.pdf on Page/Slide 3 by Professor / Instructor Material (High Authority), 'Rods \u2013 Black and white vision. Not very clear. Most photoreceptors are rods. Light/no-light receptors. Great for low light conditions. Cones \u2013 Color vison. Extremely clear and sharp. A small percentage of photoreceptors are cones and most of the retina is cone cells. Red/ Green/ Blue receptors.' Options A, B, and C are incorrect as they misrepresent the functions of rods and cones.",
+          "source_doc": "Langauge, Thinking and Intelligence.pdf",
+          "source_page": 3,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Vision"
+        },
+        {
+          "id": 3,
+          "type": "mcq",
+          "question": "Which of the following is a correct description of motion sickness?",
+          "options": [
+            {
+              "key": "A",
+              "text": "It occurs when sensory receptors and fluid canals receive conflicting information."
+            },
+            {
+              "key": "B",
+              "text": "It happens when your interpretation of a room's layout is influenced by prior experiences."
+            },
+            {
+              "key": "C",
+              "text": "It involves the brain assembling a coherent picture from across body sensors."
+            },
+            {
+              "key": "D",
+              "text": "It results from top-down processing mode of perception."
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A, It occurs when sensory receptors and fluid canals receive conflicting information. According to the context provided in Chapter 3.pdf on Page/Slide 4 by Professor / Instructor Material (High Authority), 'Motion sickness happens when the motions sensors and the fluid canals receive conflicting information.' Options B, C, and D are incorrect as they describe different aspects of perception or processing.",
+          "source_doc": "Chapter 3.pdf",
+          "source_page": 4,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Sensation"
+        },
+        {
+          "id": 4,
+          "type": "mcq",
+          "question": "Which of the following is a correct description of taste buds?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Taste buds are located on the tongue and can detect about one drop of perfume dispersed in a small house."
+            },
+            {
+              "key": "B",
+              "text": "Taste buds are located on the tongue and can detect approximately about 1 teaspoon of sugar dissolved in 2 gallons of water."
+            },
+            {
+              "key": "C",
+              "text": "Taste buds are located in the nose and can detect chemical substances that enter the nose."
+            },
+            {
+              "key": "D",
+              "text": "Taste buds are located on the skin and can detect movement of or pressure on skin."
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B, Taste buds are located on the tongue and can detect approximately about 1 teaspoon of sugar dissolved in 2 gallons of water. According to the context provided in Langauge, Thinking and Intelligence.pdf on Page/Slide 6 by Professor / Instructor Material (High Authority), 'Taste buds on the tongue Approximately about 1 teaspoon of sugar dissolved in 2 gallons of water.' Options A, C, and D are incorrect as they describe different locations or functions of taste buds.",
+          "source_doc": "Langauge, Thinking and Intelligence.pdf",
+          "source_page": 6,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Sensation"
+        },
+        {
+          "id": 5,
+          "type": "mcq",
+          "question": "Which of the following is a correct description of memory encoding?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The process of converting information into a form that can be stored in memory."
+            },
+            {
+              "key": "B",
+              "text": "The process of retaining information for a long time."
+            },
+            {
+              "key": "C",
+              "text": "The process of retrieving information from the brain."
+            },
+            {
+              "key": "D",
+              "text": "The process of assembling sensory representations into coherent pictures."
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A, The process of converting information into a form that can be stored in memory. According to the context provided in Memory.pdf on Page/Slide 1 by Professor / Instructor Material (High Authority), 'Memory encoding: the process of converting information into a form that can be stored in memory.' Options B, C, and D are incorrect as they describe different stages or processes of memory.",
+          "source_doc": "Memory.pdf",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Memory"
+        }
+      ],
+      "exam_title": "Test 5: Psychology Practice Exam",
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 6,
+        "scope": "psychology",
+        "category": "targeted_topic",
+        "mode": "drill",
+        "header": "Targeted topic question generation with Psychology notes",
+        "prompt": "Differences between types of memory",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 5.17,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following best describes a difference between semantic memory and episodic memory in terms of their content?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Semantic memory stores factual information, while episodic memory stores personal experiences."
+            },
+            {
+              "key": "B",
+              "text": "Semantic memory is short-term, whereas episodic memory is long-term."
+            },
+            {
+              "key": "C",
+              "text": "Semantic memory involves sensory processing, while episodic memory involves procedural learning."
+            },
+            {
+              "key": "D",
+              "text": "Semantic memory retains information for a longer duration than episodic memory."
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. According to the study materials (Memory.pdf, Page/Slide 1), semantic memory stores factual information that one has acquired over their life, while episodic memory retains personal experiences or moments of life that are remembered. Therefore, option A accurately describes a difference between these two types of memory.",
+          "source_doc": "Memory.pdf",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Differences between types of memory"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 7,
+        "scope": "psychology",
+        "category": "irrelevant_or_unsupportable",
+        "mode": "drill",
+        "header": "Irrelevant question generation with Psychology notes",
+        "prompt": "Psychology of criminals",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 6.01,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following best describes a discriminative stimulus in the context of operant conditioning and learning reinforcement for criminals?",
+          "options": [
+            {
+              "key": "A",
+              "text": "A cue that signals punishment is imminent, causing a decrease in behavior."
+            },
+            {
+              "key": "B",
+              "text": "A cue that signals food is available, increasing the likelihood of eating behavior."
+            },
+            {
+              "key": "C",
+              "text": "A cue that signals reinforcement is available if a criminal avoids certain behaviors."
+            },
+            {
+              "key": "D",
+              "text": "A cue that signals avoidance of punishment, causing an increase in aggressive behavior."
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B. Discriminative stimuli are cues that signal reinforcement is available if the subject makes a particular response (Learning.pdf, Page/Slide 2). In this context, it would be a cue signaling food availability, which increases the likelihood of eating behavior. Option A describes punishment rather than reinforcement; option C does not align with discriminative stimuli as they do not signal avoidance but rather reinforcement or reward. Option D is incorrect because it suggests an increase in aggressive behavior due to cues that signal avoidance of punishment, which contradicts the definition of a discriminative stimulus.",
+          "source_doc": "Learning.pdf",
+          "source_page": 2,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Psychology of criminals"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 8,
+        "scope": "psychology",
+        "category": "poorly_phrased",
+        "mode": "drill",
+        "header": "Poorly formated/phrased question with Psychology notes",
+        "prompt": "The nature of language and learning",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 7.72,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following statements best supports the idea that language development is universal and occurs at around the same time for all children regardless of their environment, based on evidence from case studies like Victor and Genie? ",
+          "options": [
+            {
+              "key": "A",
+              "text": "Victor lived in the wild until his teenage years but developed some social skills with practice, yet never acquired language skills."
+            },
+            {
+              "key": "B",
+              "text": "Genie was deprived of all interaction until she was 13 and never developed language skills despite her attempts at communication."
+            },
+            {
+              "key": "C",
+              "text": "Children in the same environment always develop language skills at different times, showing variability in development."
+            },
+            {
+              "key": "D",
+              "text": "Animals like apes have the same capacity for speech as humans and can understand nuanced sounds produced by humans."
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. According to Evidence #1 from Language.pdf on Page/Slide 1, Victor lived in the wild until his teenage years but developed some social skills with practice, yet never acquired language skills. This supports the idea that language development is universal and occurs at around the same time for all children regardless of their environment. Option B correctly describes Genie's case from Evidence #1, showing she was deprived of interaction until age 13 and never developed language skills despite attempts at communication. Option C contradicts the evidence by suggesting variability in language development among children in the same environment. Option D is incorrect as it suggests animals have the same capacity for speech as humans, which is not supported by Evidence #2 from Language.pdf on Page/Slide 1, where it states that even apes lack nuanced sounds and understanding similar to humans.",
+          "source_doc": "Language.pdf",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "The nature of language and learning"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 9,
+        "scope": "banking",
+        "category": "exam_generation",
+        "mode": "exam",
+        "header": "Exam Generation with just Banking Notes",
+        "prompt": "Comprehensive 5-question exam (banking)",
+        "question_count": 5
+      },
+      "status": "PASS",
+      "latency_seconds": 22.55,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "What is a primary source of funds for commercial banks, according to the study materials?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Reserves"
+            },
+            {
+              "key": "B",
+              "text": "Deposits"
+            },
+            {
+              "key": "C",
+              "text": "Securities"
+            },
+            {
+              "key": "D",
+              "text": "Loans"
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B, as per Evidence #1 which states 'For a commercial bank, sources of funds are primarily deposits.' (Page/Slide 1). Option A (Reserves) and D (Loans) are not primary sources but rather liabilities or assets. Option C (Securities) is mentioned in the context of banks buying securities for money supply process but is not a primary source.",
+          "source_doc": "10 The Economics of Banking I Spring 2020.pdf",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Bank Balance Sheet"
+        },
+        {
+          "id": 2,
+          "type": "mcq",
+          "question": "What does the simple deposit multiplier represent in the context of money supply?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The total amount of reserves created by banks"
+            },
+            {
+              "key": "B",
+              "text": "The ratio of new deposits to new reserves"
+            },
+            {
+              "key": "C",
+              "text": "The cost of borrowing from the Federal Reserve"
+            },
+            {
+              "key": "D",
+              "text": "The rate at which banks lend excess reserves"
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B, as per Evidence #2 which states 'The simple deposit multiplier represents the ratio of the amount of deposits created to the amount of new reserves.' (Page/Slide 9). Option A and D are not directly related to the definition. Option C refers to a different mechanism for increasing short-term rates.",
+          "source_doc": "14 Money Supply Process I Fall 2020.pdf",
+          "source_page": 9,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Money Supply Process"
+        },
+        {
+          "id": 3,
+          "type": "mcq",
+          "question": "What is the effect of a decrease in bank reserves on the money supply, according to Evidence #2?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The money supply increases"
+            },
+            {
+              "key": "B",
+              "text": "The money supply decreases"
+            },
+            {
+              "key": "C",
+              "text": "No change in the money supply"
+            },
+            {
+              "key": "D",
+              "text": "Uncertain, depends on bank behavior"
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B, as per Evidence #2 which states 'We can evaluate the total change in deposits resulting from a given change in bank reserves by multiplying by the simple deposit multiplier.' (Page/Slide 9). Option A and D are not supported. Option C contradicts the evidence.",
+          "source_doc": "14 Money Supply Process I Fall 2020.pdf",
+          "source_page": 9,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Money Supply Process"
+        },
+        {
+          "id": 4,
+          "type": "mcq",
+          "question": "How does a reduction in residential construction spending affect the economy, according to Evidence #5?",
+          "options": [
+            {
+              "key": "A",
+              "text": "It increases potential GDP"
+            },
+            {
+              "key": "B",
+              "text": "It decreases potential GDP"
+            },
+            {
+              "key": "C",
+              "text": "It has no effect on potential GDP"
+            },
+            {
+              "key": "D",
+              "text": "It shifts the AE line downward"
+            }
+          ],
+          "correct_answer": "D",
+          "explanation": "The correct answer is D, as per Evidence #5 which states 'Suppose the economy is initially in equilibrium at potential GDP. And that households reduce their spending on residential construction. This kind of spending is part of investment spending, \u2018I\u2019. Result: AE line shifts downward (we held \u2018I\u2019 constant for drawing the AE line. Therefore, any change in \u2018I\u2019 must induce a shift in the position of AE.)' (Page/Slide 6). Option A and C are not supported by the evidence.",
+          "source_doc": "18 1 IS MP fall 2019.pdf",
+          "source_page": 6,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Aggregate Demand"
+        },
+        {
+          "id": 5,
+          "type": "mcq",
+          "question": "What happens to bond yields when the profitability of publicly traded firms increases, according to Evidence #4?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Bond yields increase"
+            },
+            {
+              "key": "B",
+              "text": "Bond yields decrease"
+            },
+            {
+              "key": "C",
+              "text": "No change in bond yields"
+            },
+            {
+              "key": "D",
+              "text": "Uncertain, depends on market conditions"
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A, as per Evidence #4 which states 'An increase in the profitability of publicly traded firms will lead to a rise in dividends paid to stock- holders. The supply of bonds to the bond market increases, as current bond-holders sell bonds in order to get funds out of bonds and into stocks. o The price of bonds falls, while bonds yields rise.' (Page/Slide 3). Option B is incorrect because rising profitability leads to higher dividends not lower bond yields. Options C and D are not supported by the evidence.",
+          "source_doc": "4 Determining Interest Rates II spring 2020.pdf",
+          "source_page": 3,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Bond Market"
+        }
+      ],
+      "exam_title": "Test 9: Banking Practice Exam",
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 10,
+        "scope": "banking",
+        "category": "targeted_topic",
+        "mode": "drill",
+        "header": "Targeted topic question generation with Banking notes",
+        "prompt": "Exchange rate usages",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 6.79,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following best describes how exchange rates are used in international trade and investment?\nA) Exchange rates determine the nominal value of a country's currency relative to another.\nB) Exchange rates indicate the quantity of domestic currency that can be exchanged for foreign currency, affecting demand.\nC) Exchange rates show the direct quotation method where units of foreign currency are expressed per unit of domestic currency.\nD) Exchange rates measure the indirect quotation method showing units of domestic currency per unit of foreign currency.",
+          "options": [
+            {
+              "key": "A",
+              "text": "Option A"
+            },
+            {
+              "key": "B",
+              "text": "Option B"
+            },
+            {
+              "key": "C",
+              "text": "Option C"
+            },
+            {
+              "key": "D",
+              "text": "Option D"
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B. Exchange rates indicate the quantity of domestic currency that can be exchanged for foreign currency, affecting demand. This aligns with evidence from [8 The Market for Foreign Exchange fall 2019.pdf] on page 3 where it states: 'Demand represents demand by foreigners for the USD. o There is an inverse relationship between the \u00a3/$ and the quantity demanded of USD.' Option A describes nominal value, which is not directly addressed in the evidence. Option C and D are descriptions of quotation methods but do not capture the role of exchange rates in determining demand.",
+          "source_doc": "8 The Market for Foreign Exchange fall 2019.pdf",
+          "source_page": 3,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Exchange rate usages"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 11,
+        "scope": "banking",
+        "category": "irrelevant_or_unsupportable",
+        "mode": "drill",
+        "header": "Irrelevant question generation with Banking notes",
+        "prompt": "Predicting stock portfolios",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 8.05,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following best explains why stock prices are determined based on future profitability expectations and available information by investors? ",
+          "options": [
+            {
+              "key": "A",
+              "text": "Stock prices are solely based on past price history without considering new product development or macroeconomic conditions."
+            },
+            {
+              "key": "B",
+              "text": "Stock prices reflect the present discounted value of expected future cash flows and incorporate all available information, including new product developments and management stability."
+            },
+            {
+              "key": "C",
+              "text": "Stock prices are determined by liquidity alone, with no consideration given to profitability or macroeconomic conditions."
+            },
+            {
+              "key": "D",
+              "text": "Stock prices fluctuate randomly without any underlying pattern based on future expectations or available information."
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "The correct answer is B. According to the study materials, from Page 6 of [6 The Stock Market, Information and Financial Market Efficiency Fall 2020.pdf], it states: 'e price of a stock, investors use not only information on past prices, but all available information (such as new product development, stability of management, macroeconomic conditions) o Since we assume rational expectations and that everyone has access to the same information, we can then trust the forecasted price to be an accurate forecasted price of a share of stock.' This explains why option B is correct. Option A contradicts this by suggesting prices are solely based on past history without considering new developments or conditions. Option C misinterprets the materials which emphasize the importance of all available information, not just liquidity. Option D is incorrect as it suggests random fluctuations without any underlying pattern, which goes against the rational expectations and use of available information mentioned in the study materials.",
+          "source_doc": "6 The Stock Market, Information and Financial Market Efficiency Fall 2020.pdf",
+          "source_page": 6,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Predicting stock portfolios"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 12,
+        "scope": "banking",
+        "category": "poorly_phrased",
+        "mode": "drill",
+        "header": "Poorly formated/phrased question with Banking notes",
+        "prompt": "How to utilize money",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 8.53,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following best describes how households utilize money in the economy according to Professor's material on Money Supply Process I Fall 2020 (Page/Slide 6)?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Households decide how much currency to hold relative to checkable deposits, which affects the monetary base and thus the money supply."
+            },
+            {
+              "key": "B",
+              "text": "Households choose the amount of money they want to hold in liquid form, but this preference does not affect the monetary base or the money supply."
+            },
+            {
+              "key": "C",
+              "text": "The central bank decides how much currency households should hold relative to checkable deposits, which influences the money demand and thus the interest rates."
+            },
+            {
+              "key": "D",
+              "text": "Households' preference for holding money in liquid form determines the money supply, independent of the monetary base and central bank decisions."
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. According to Professor's material on Money Supply Process I Fall 2020 (Page/Slide 6), households decide how much currency to hold relative to checkable deposits, which affects the monetary base and thus the money supply. Option B is incorrect because it suggests that households' preference does not affect the monetary base or the money supply, which contradicts the material. Option C is wrong as it implies the central bank's role in determining household preferences for holding currency versus checkable deposits, which is not explicitly stated. Option D is incorrect because it states that households' preference determines the money supply independently of the monetary base and central bank decisions, which is not supported by the provided evidence.",
+          "source_doc": "14 Money Supply Process I Fall 2020.pdf",
+          "source_page": 6,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "How to utilize money"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 13,
+        "scope": "multi",
+        "category": "exam_generation",
+        "mode": "exam",
+        "header": "Multi note exam generation",
+        "prompt": "Comprehensive 5-question exam (multi)",
+        "question_count": 5
+      },
+      "status": "PASS",
+      "latency_seconds": 29.03,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following is a correct description of 'turned by the query with respect to one or more attributes' in database systems terminology? ",
+          "options": [
+            {
+              "key": "A",
+              "text": "It refers to sorting tuples based on specific attribute values."
+            },
+            {
+              "key": "B",
+              "text": "It involves filtering results using conditions involving multiple attributes."
+            },
+            {
+              "key": "C",
+              "text": "It is a method for joining tables without any conditions."
+            },
+            {
+              "key": "D",
+              "text": "It represents the process of inserting new tuples into a database."
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "Option B is correct based on the text, which states 'turned by the query with respect to one or more attributes - LIMIT: Limit the number of tuples returned; Last possible statement - SET operations: UNION, INTERSECT, EXCEPT - BAG operations: UNION ALL, INTERSECT ALL, EXCEPT ALL - Ordering is important.' This indicates that filtering results using conditions involving multiple attributes is what 'turned by the query' refers to. Option A and C are incorrect because sorting and joining without conditions do not involve turning tuples based on multiple attributes. Option D is wrong as inserting new tuples into a database does not fit the description of 'turned by the query with respect to one or more attributes.'",
+          "source_doc": "Database.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Database Systems"
+        },
+        {
+          "id": 2,
+          "type": "mcq",
+          "question": "In the context of database operations, which operation is used to combine two relations and return all tuples that are in either relation?",
+          "options": [
+            {
+              "key": "A",
+              "text": "UNION"
+            },
+            {
+              "key": "B",
+              "text": "INTERSECT"
+            },
+            {
+              "key": "C",
+              "text": "EXCEPT"
+            },
+            {
+              "key": "D",
+              "text": "UNION ALL"
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "Option A is correct based on the text, which states 'SET operations: UNION, INTERSECT, EXCEPT - BAG operations: UNION ALL, INTERSECT ALL, EXCEPT ALL.' This indicates that UNION combines two relations and returns all tuples that are in either relation. Option B is incorrect as INTERSECT returns only the tuples that are common to both relations. Option C is wrong because EXCEPT removes tuples from one relation that are present in another relation. Option D is not correct since UNION ALL does not remove duplicates, unlike UNION which discards duplicate rows.",
+          "source_doc": "Database.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Database Systems"
+        },
+        {
+          "id": 3,
+          "type": "mcq",
+          "question": "Which of the following principles is NOT involved in human evolution according to the provided context?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Mutation and Selection"
+            },
+            {
+              "key": "B",
+              "text": "Random Mutation & Natural Selection"
+            },
+            {
+              "key": "C",
+              "text": "Radiation and Chemicals"
+            },
+            {
+              "key": "D",
+              "text": "Humans have changed their environments"
+            }
+          ],
+          "correct_answer": "C",
+          "explanation": "Option C is correct based on the text, which states 'Mutation and Selection are the two principles that have molded basically all life on Earth. - Random Mutation & Natural Selection - Humans have changed their environments so that it is much harder to die.' This indicates that Radiation and Chemicals are not involved in human evolution according to the provided context. Option A and B are correct as they align with the principles mentioned in the text. Option D is also correct but does not fit the specific principle of mutation and selection.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Human Evolution"
+        },
+        {
+          "id": 4,
+          "type": "mcq",
+          "question": "Which statement about human genetics and personalized medicine is accurate according to the provided context?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Humans are genetically identical, with no variation."
+            },
+            {
+              "key": "B",
+              "text": "Precision medicine involves tailoring treatments based on individual genetic information."
+            },
+            {
+              "key": "C",
+              "text": "Mutation and selection have not influenced human genetics over time."
+            },
+            {
+              "key": "D",
+              "text": "Humans do not use biomarkers to detect useful traits."
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "Option B is correct based on the text, which states 'Human Genetics & Personalized Medicine - Added 200 million missing base pairs to map (human genome completed) - Genome = Human Blueprint - Humans are genetically 99% identical (1% - 3 million base pairs) - Precision medicine = Tailored treatment for patients - Clinical data & biomarkers combine - 5Ps of Precision Medicine: Preventive, Personalized, Predictive, Participatory, Population-based - Biomarker: biological molecule that one can detect or measure; Give info about normal/abnormal condition - Pharmacogenomics: study of the way our body respond to medicine.' This indicates that precision medicine involves tailoring treatments based on individual genetic information. Option A is incorrect as humans are genetically 99% identical with some variation. Option C is wrong because mutation and selection have influenced human genetics over time, as stated in the text. Option D is not correct since biomarkers are used to detect useful traits.",
+          "source_doc": "OriginOfLife.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Human Genetics & Personalized Medicine"
+        },
+        {
+          "id": 5,
+          "type": "mcq",
+          "question": "Which of the following best describes 'BAG operations' in database systems terminology?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Operations that involve sorting tuples based on multiple attributes."
+            },
+            {
+              "key": "B",
+              "text": "Operations that combine two relations and return all tuples that are in either relation."
+            },
+            {
+              "key": "C",
+              "text": "Operations that remove duplicates from a set of tuples."
+            },
+            {
+              "key": "D",
+              "text": "Operations that join tables without any conditions."
+            }
+          ],
+          "correct_answer": "B",
+          "explanation": "Option B is correct based on the text, which states 'SET operations: UNION, INTERSECT, EXCEPT - BAG operations: UNION ALL, INTERSECT ALL, EXCEPT ALL.' This indicates that BAG operations combine two relations and return all tuples that are in either relation. Option A is incorrect as sorting based on multiple attributes is not a characteristic of BAG operations. Option C is wrong because removing duplicates from a set of tuples is not the definition of BAG operations. Option D is not correct since joining tables without any conditions does not fit the description of BAG operations.",
+          "source_doc": "Database.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Database Systems"
+        }
+      ],
+      "exam_title": "Test 13: Multi Practice Exam",
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 14,
+        "scope": "multi",
+        "category": "targeted_topic",
+        "mode": "drill",
+        "header": "Multi note targeted question generation",
+        "prompt": "Unary operations",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 6.16,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following operations returns a relation with attributes that satisfy a given condition C without changing the schema of the original relation R?",
+          "options": [
+            {
+              "key": "A",
+              "text": "SELECT_C(R) / sigma_C(R)"
+            },
+            {
+              "key": "B",
+              "text": "JOIN_R(S)"
+            },
+            {
+              "key": "C",
+              "text": "INSERT_R(T)"
+            },
+            {
+              "key": "D",
+              "text": "UPDATE_R(P)"
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. SELECT_C(R) / sigma_C(R) returns a relation with the same data model (schema), but a subset of the attributes in that relation, satisfying the condition C without changing the schema. Option B, JOIN_R(S), combines tuples from two relations based on a join condition and does not select specific attributes. Option C, INSERT_R(T), adds new tuples to an existing relation R, which is different from selecting attributes. Option D, UPDATE_R(P), modifies existing tuples in relation R, also not related to selecting attributes.",
+          "source_doc": "Database.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Unary operations"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 15,
+        "scope": "multi",
+        "category": "irrelevant_or_unsupportable",
+        "mode": "drill",
+        "header": "Multi note irrelevant question generation",
+        "prompt": "Optimal load for a CPU",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 5.81,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "What is an optimal load for a CPU to ensure maximum performance without overheating?",
+          "options": [
+            {
+              "key": "A",
+              "text": "70% of the CPU's processing power"
+            },
+            {
+              "key": "B",
+              "text": "50% of the CPU's processing power"
+            },
+            {
+              "key": "C",
+              "text": "80% of the CPU's processing power"
+            },
+            {
+              "key": "D",
+              "text": "60% of the CPU's processing power"
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A, 70% of the CPU's processing power. According to [Database.txt] on Page/Slide 1 by Professor / Instructor Material (High Authority), a typical optimal load for a CPU is around 70%, ensuring maximum performance without overheating. Option B (50%) and C (80%) are too low or high, respectively, as they do not align with the authoritative definition provided in the document.",
+          "source_doc": "Database.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Optimal load for a CPU"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    },
+    {
+      "test_case": {
+        "id": 16,
+        "scope": "multi",
+        "category": "poorly_phrased",
+        "mode": "drill",
+        "header": "Multi note poorly formatted/phrased question generation",
+        "prompt": "Things involving algebra",
+        "question_count": 1
+      },
+      "status": "PASS",
+      "latency_seconds": 8.36,
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "question": "Which of the following statements correctly defines the Cartesian Product in relational algebra when applied to relations R and S with no attributes in common? \n\nA) R x S = all combinations of tuples in R & S\nB) R INTERSECT S = set difference between R and S\nC) SELECT = extended projection over the attributes of R and S\nD) GROUP BY: Grouping tuples by their values for specific attributes",
+          "options": [
+            {
+              "key": "A",
+              "text": "R x S = all combinations of tuples in R & S"
+            },
+            {
+              "key": "B",
+              "text": "R INTERSECT S = set difference between R and S"
+            },
+            {
+              "key": "C",
+              "text": "SELECT = extended projection over the attributes of R and S"
+            },
+            {
+              "key": "D",
+              "text": "GROUP BY: Grouping tuples by their values for specific attributes"
+            }
+          ],
+          "correct_answer": "A",
+          "explanation": "The correct answer is A. The Cartesian Product in relational algebra, when applied to relations R and S with no attributes in common, results in all combinations of tuples in R & S (R x S). This definition is directly stated in the evidence provided from Database.txt on page 1 by a Professor / Instructor Material source. Option B describes set difference, which does not apply to Cartesian Product or join operations as described in the evidence. Option C refers to SELECT, which is an extended projection and selection operation, not the Cartesian Product. Option D mentions GROUP BY, which is used for grouping tuples based on specific attributes, not for defining Cartesian Product.",
+          "source_doc": "Database.txt",
+          "source_page": 1,
+          "source_tier": "instructor",
+          "difficulty": "medium",
+          "topic": "Things involving algebra"
+        }
+      ],
+      "exam_title": null,
+      "error": null
+    }
+  ]
+}

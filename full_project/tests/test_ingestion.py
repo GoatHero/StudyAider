@@ -36,6 +36,26 @@ class TestIngestion(unittest.TestCase):
             self.assertEqual(pages[0].source_tier, AuthorityTier.STUDENT)
             self.assertTrue(pages[0].is_scanned)
 
+    def test_text_and_markdown_note_ingestion(self):
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            txt_path = Path(tmp_dir) / "lecture_summary.txt"
+            txt_path.write_text("Working memory capacity is typically 7 plus or minus 2 items.", encoding="utf-8")
+
+            pages = load_document(txt_path, authority_tier=AuthorityTier.STUDENT)
+            self.assertEqual(len(pages), 1)
+            self.assertEqual(pages[0].source, "lecture_summary.txt")
+            self.assertEqual(pages[0].source_tier, AuthorityTier.STUDENT)
+            self.assertFalse(pages[0].is_scanned)
+            self.assertIn("Working memory capacity", pages[0].text)
+
+            md_path = Path(tmp_dir) / "notes.md"
+            md_path.write_text("# Memory Models\n\nAtkinson-Shiffrin 3-stage model.", encoding="utf-8")
+            md_pages = load_document(md_path, authority_tier=AuthorityTier.INSTRUCTOR)
+            self.assertEqual(len(md_pages), 1)
+            self.assertEqual(md_pages[0].source, "notes.md")
+            self.assertEqual(md_pages[0].source_tier, AuthorityTier.INSTRUCTOR)
+            self.assertIn("Atkinson-Shiffrin", md_pages[0].text)
+
 
 if __name__ == "__main__":
     unittest.main()

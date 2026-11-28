@@ -143,13 +143,13 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
 # =====================================================================
 with tab1:
     st.header("Document Library & Authority Tiers")
-    st.write("Upload lecture slides (`.pptx`), textbooks or scanned documents (`.pdf`), and handwritten or photo notes (`.png`, `.jpg`).")
+    st.write("Upload lecture slides (`.pptx`), textbooks or readings (`.pdf`), text notes (`.txt`, `.md`), and handwritten or photo notes (`.png`, `.jpg`).")
 
     col_up1, col_up2 = st.columns([2, 1])
     with col_up1:
         uploaded_files = st.file_uploader(
             "Upload Course Materials",
-            type=["pdf", "pptx", "ppt", "png", "jpg", "jpeg", "webp"],
+            type=["pdf", "pptx", "ppt", "png", "jpg", "jpeg", "webp", "txt", "md"],
             accept_multiple_files=True
         )
     with col_up2:

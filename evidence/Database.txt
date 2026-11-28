@@ -1,0 +1,272 @@
+Database Systems Notes
+
+Relational Data Model
+- Database: Set of relations 
+- A relation/table has a name and a set of attributes/columns, with each one being drawn from a specific domain. 
+- RULE (1st Normal Form): Attributes in the relational data model can only have simple values (no sets or lists).
+- Relation Instance: Set of tuples such that each tuple has a value for all the attributes of that relation
+	- Order and repeats don't matter.
+- Key: Given a relation R, a key is the smallest set of attributes such that no two tuples can have the same value for the key. 
+	- A relation can have multiple keys. 
+	- 1st rule is that it uniquely identifies a tuple.
+	- 2nd rule is that they need to be minimal (cannot remove any attributes and satisfy rule 1).
+	- Keys don't all have to be the same number of attributes, but they need to be minimal. No subset of the attributes can be a key. 
+	- Keys are defined based on the expected meaning of the attributes in the relation and real world object they represent.
+	- All relations have 1+ key. 
+
+Relational Algebra
+- A relation is a set of tuples. 
+- Given a database containing a set of relations, relational algebra operations define new operations based on the existing ones.
+- Each relational algrebra operator takes as input 1 or 2 relations and returns a new relation. 
+
+Unary Operations
+- Selection: Given a relation R and a Boolean condition C with attributes in R,
+	- sigma_C(R) / SELECT_C(R) is the set of attributes in R that satisfy the condition C
+	- Returns a relation with the same data model (schema), but a subset of the attributes in that relation. 
+- Projection: Given a relation R and a subset X of attributes in R, the projection of R into X (PROJECT_X(R)) returns a new relation has all the tuples in R but the tuples have values for only the attributes X. 
+	- R1 = SELECT_(Color=Red) (Cars)
+	- Result = PROJECT_(State) (R1) -> State for all red cars
+	- project_(A1, ..., An) (R)
+- Rename: Rename all attributes in a relation
+	- R1 = Cars (R1 is an alias for Cars)
+	- R2(L, S, CarID, Color, Mileage, VIN2) = Cars
+	- S(A1, B1, C, D, E1) = R (A, B, C, D, E) -> List all attributes in R and list new names for attributes on LH side. 
+
+Binary Operations
+- Set Compatibility: Two Relations R and S are set compatible if they have the same schema (same attributes and same names)
+- Set Union: Given 2 relations that are set compatible, the union of the two relations is the set of all tuples that are either in R or in S. 
+	- R u S
+	- R UNION S
+- Set Intersection: Given 2 relations that are set compatible, the intersection of the two relations is the set of all tuples that are in both R and S. 
+	- R INTERSECT S
+- Set Difference: Given 2 relations that are set compatible, the set difference R-S is the set of all tuples in R that are not in S. 
+- Cartesian Product & Join: Only works if R and S have no attributes in common
+	- Cartesian Product: R x S (all combinations of tuples in R & S)
+	- R join_(C) S = select_(C) (R x S)
+- Natural Join 
+	- R * S (an equality join of the attributes in common to R & S) 
+
+Normalization
+- Functional Dependency: Expression of the form X -> Y for a relation R, where X and Y are a set of attributes where 
+	- X & Y are from the database schema
+	- X -> Y means that whenever two tuples in a relation have the same values for attributes in X, then they must also have the same values for attributes in Y.
+- Functional dependencies are defined for a relation as constraints by the database designer based on the meaning of the attributes and the properties they represent.
+- Inference rules for functional dependency: Finding fds implied by F
+	- Trivial: XY -> X or X -> X
+	- Transitivity: X -> Y, Y -> Z means X -> Z
+	- Decomposition: X -> YZ means X -> Y & X -> Z
+	- Combining: X -> Y & X -> Z means X -> YZ
+	- Augmentation: X -> Y means XZ -> YZ
+- Closure of a set of fds: F+ is the set of all fds implied by F
+	- F+ contains all fds in F
+	- F+ contains all trivial fds and all other implications
+- Closure of a set of attributes: X+
+- Equivalence of 2 sets of fds: Given a relation R & fd sets F1 & F2 are = iff F1+ = F2+ 
+	- Check 1st, for all X -> Y in F1 is implied by F2
+	- Check 2nd, for all X -> Y in F2 is implied by F1
+- Super keys may or may not be minimal, but they are unique, as if X is a super key, then whenever 2 tuples have the same value for X, then it must have the same value for all remaining attributes. 
+- A prime attribute is a attribute in a key. 
+
+Entity-Relationship Models
+- Entity-relationship (ER) modeling is a method for designing databases.
+- It helps give the high-level view of the whole database, while normalization is more geared towards optimizing individual relations.
+- ER models are also meant to help you modularize your database design so that most normalization decisions are easier, often at the entity level.
+- ER models are object-oriented, not relational. They can be mapped to different data models. 
+- Entities: Basic rules (keys/simple attributes)
+- Relationships: Basic rules (what to connect to)
+- Ternary Relationship depend on cardinalities. 
+- Weak entity (double rectangle) has key that is not guaranteed to be unique.
+
+SQL
+- SELECT ... FROM ... WHERE ... -> Write queries to find what is stored in DB
+- count(*) to get number 
+- Case Sensitive
+- Query must end in semicolon
+- Strings are single quoted. 
+- SELECT = extended projection: Rename attributes returned; Use expressions over the attributes; Return constants; Remove duplicates with DISTINCT
+- WHERE statement = selection in relational algebra
+- Compare a string with regular expressions using the keyword LIKE
+	- % stands for 0 or more characters
+	- _ stands for exactly 1 character
+- GROUP BY: Group multiple attributes by finding tuples that have the same values for the grouping attributes
+- ORDER BY: Order the tuples returned by the query with respect to one or more attributes
+- LIMIT: Limit the number of tuples returned; Last possible statement
+- SET operations: UNION, INTERSECT, EXCEPT
+- BAG operations: UNION ALL, INTERSECT ALL, EXCEPT ALL
+- Ordering is important. 
+- More than one way to write a query 
+- DELETE FROM () WHERE; DELETE FROM (); DROP TABLE ();
+
+Example Queries:
+
+Episodes where no one was chosen to be a favorite. Return episodeid and air date of the episode. 
+SELECT 
+	id, firstaired from episodes
+EXPECT
+SELECT
+	e.id, e.firstaired
+FROM
+	favorites f, episodes e
+WHERE 
+	f.episodeid = e.id;
+
+For each baker, find total number of shows in which they were a favorite, the number of shows in which they were 'star baker' & episodeid of show in which they were eliminated. 
+SELECT 
+	f.baker, 
+	r2.episodeid as wheneliminated, 
+	count(f.episodeid) as numfav,
+	count(DISTINCT r.episodeid) as numstar
+FROM
+	favorites f,
+	results r,
+	results r2
+WHERE 
+	f.baker = r.baker
+	and r.result = 'star baker'
+	and r2.baker = r.baker
+	and r2.result = 'eliminated'
+GROUP BY
+	f.baker,
+	r2.episodeid;
+
+Find all bakers that used an orange in the showstopper or signature challenge. Return baker name and number of episodes they competed in. 
+1st way:
+SELECT
+	s.baker,
+	count(DISTINCT s2.episodeid) as numepisodes
+FROM
+	showstoppers s,
+	showstoppers s2
+WHERE
+	lower(s.make) LIKE '%orange%'
+	and s.baker = s2.baker
+GROUP BY
+	s.baker;
+UNION
+SELECT
+	s.baker,
+	count(DISTINCT s2.episodeid) as numepisodes
+FROM
+	signatures s, showstoppers s2
+WHERE
+	lower(s.make) LIKE '%orange%'
+	and s.baker = s2.baker
+GROUP BY
+	s.baker;
+
+2nd way:
+SELECT
+	t.baker,
+	count(DISTINCT t.episodeid) as numepisodes
+FROM
+	signatures s, showstoppers s2, technical t
+WHERE
+	(lower(s.make) LIKE '%orange%' and s.baker = t.baker and t.episodeid = s.episodeid)
+	or (lower(s2.make) LIKE '%orange%' and s2.baker = t.baker and t.episodeid = s.episodeid)
+GROUP BY
+	t.baker;
+		
+
+Advanced SQL
+- Queries may return: 
+	- Mutiple tuples: Treat query like a relation/table 
+	- A single number (Ex: count): Treat query like a number 
+
+- Any query that returns a single number with an aggregate function is called a scalar query.
+	- You can use a scalar query as if it was a number. 
+- Many expressions in the WHERE clause (or HAVING) can compare a value against a SET 
+	- Value IN/NOTIN (set) value
+- Set Comparison Operators: 
+	- value IN (QUERY)
+	- value NOT IN (QUERY)
+	- value > ANY (QUERY)
+	- value >= ALL (QUERY)
+	- value > ALL (QUERY)
+	- value = ANY (QUERY)   --> same as IN
+	- value <> ALL (QUERY)  --> same as NOT IN
+
+Transaction
+- Any program that changes your data
+- Begin Transcation -> (Operations) -> Commit 
+- Combination of operations treated as a unit
+- If commit -> changes made should be made permanent, stored in database.
+- If abort -> does not complete; Database should rollback all changes made
+- Atomic
+- May involve multiple statements and multiple tuples. 
+
+SQL Data Definition
+- create table tablename (
+	id int,
+	name varchar(10)
+);
+- NULL values is not empty string. '' does not equal NULL.
+
+SQL Review
+- JOINS (nulls, like), GROUP By/HAVING, UNION/EXCEPT, LEFT JOIN
+- Simple operations, set subtraction queries, complex queries involving subqueries
+- INSERT/UPDATE/DELETE
+- Constraints/Transactions/Foreign Keys/Triggers
+- Access control, Views
+
+SQL Block:
+SELECT R.a, S.b
+FROM
+WHERE
+GROUP BY
+HAVING
+
+UNION/EXCEPT/UNION ALL/EXCEPT ALL
+
+SELECT S.c, T.d
+FROM
+WHERE
+GROUP BY
+HAVING
+
+ORDER BY a, b
+LIMIT
+
+SQL Block with Subquery
+
+WITH abc AS (SELECT/FROM/WHERE)
+
+SELECT R.a, S.b
+FROM abc
+WHERE 3 = (SELECT COUNT(*) FROM abc)
+GROUP BY
+HAVING COUNT(*) = (SELECT COUNT(*) FROM abc)
+
+UNION/EXCEPT/UNION ALL/EXCEPT ALL
+
+SELECT S.c,  T.d, (SELECT COUNT(*) FROM abc WHERE d = T.d)
+FROM abc
+WHERE T.d NOT IN (SELECT d FROM abc)
+GROUP BY
+HAVING
+
+ORDER BY a, b
+LIMIT
+
+Hard Disk
+- Where data is stored
+- Permanent storage 
+- Data is read to memory (volatile) for any operation.
+- Disk block consists of a number of consecutive sectors
+- Data read/written in units of a disk block/page
+- Disk page is smallest unit of data that can be read/written to a disk
+- When a disk page is read into memory -> put into memory block
+
+Types of Hard Disk
+- Magnetic disks
+	- Slower
+	- To read a single page: seek time (move read head) + rotational latency (spin to correct track) + transfer rate
+- Solid state 
+	- No moving parts -> Faster reads
+	- Stored inside circuity
+
+Query & Indexes
+- Find index to use for query
+- Find how much of the index to scan to answer the query
+- Check whether found tuples need to be read from data to answer query
+- Cost C2: number of data pages to be read
+- Input Query -> Query Optimizer -> Generate Multiple Query Plans with Different Indices -> Query Plan # Use Index I# -> Estimate Cost of Plan # -> Compare Estimated Costs -> Choose Query Path with Lowest Estimate Cost -> Execute Selected Query Plan -> Return Query Results)
