@@ -270,3 +270,8 @@ Query & Indexes
 - Check whether found tuples need to be read from data to answer query
 - Cost C2: number of data pages to be read
 - Input Query -> Query Optimizer -> Generate Multiple Query Plans with Different Indices -> Query Plan # Use Index I# -> Estimate Cost of Plan # -> Compare Estimated Costs -> Choose Query Path with Lowest Estimate Cost -> Execute Selected Query Plan -> Return Query Results)
+- Selectivity of condition (Sel(C)): %age of tuples that are expected to pass the selection condition
+	- Lower selectivity -> More Selective Condition
+	- 0.01 selectivity -> 1% of tuples
+	- 0.1 selectivity -> 10% of tuples
+- Expected number of tuples after a condition C: Exp(C) = (Input Tuples) * (Selectivity of C)
