@@ -1,8 +1,4 @@
-# StudyForge: Local RAG Practice Exam Generator
-
-**StudyForge** is a privacy-first, local-AI application designed to turn your course materials—including **PDFs, PowerPoint slides, and photo/scan notes**—into high-yield practice exam questions using **LM Studio** and **Authority-Weighted Retrieval-Augmented Generation (RAG)**.
-
-Optimized specifically for **lower-end local hardware** (4GB–6GB VRAM GPUs or 8GB–16GB RAM CPU systems) using **Qwen 2.5 3B Instruct**.
+# StudyAider: Local RAG Practice Exam Generator
 
 Made with AI assisted Code generation  
 ---
@@ -18,7 +14,6 @@ Made with AI assisted Code generation
    - Allows users to tag files as **[Professor / Instructor Material]** or **[Student / Peer Notes]**.
    - Applies an authority multiplier (default: **1.35x**) during semantic retrieval, ensuring professor definitions and lecture slides take precedence over student scratch notes while still using student notes when extra detail is needed.
    - Zero LLM VRAM overhead: embeddings are computed locally using `all-MiniLM-L6-v2` on CPU.
-3. **Dual Generation Modes**:
 3. **OpenAI Structured Outputs & Dual Generation Modes**:
    - **OpenAI Structured Outputs Enforcement**: Leverages LM Studio's grammar-constrained sampling (`beta.chat.completions.parse` with strict JSON schema) guaranteeing that every response adheres to strongly typed Pydantic models with zero format breakage.
    - **Targeted Topic Drill (On-Demand)**: Enter any concept (e.g. *"Hebbian learning"*, *"Retroactive interference"*) to generate instant targeted questions with deep explanations and citations.
@@ -32,11 +27,11 @@ Made with AI assisted Code generation
 
 ## Hardware & Model Guide (Lower-End Systems)
 
-### Recommended Model: Qwen 2.5 3B Instruct (Q4_K_M)
-- **Model GGUF**: `Qwen/Qwen2.5-3B-Instruct-GGUF` (select `qwen2.5-3b-instruct-q4_k_m.gguf`)
-- **Memory Footprint**: **~2.2 GB VRAM** (leaves plenty of headroom on 4GB or 6GB GPUs like GTX 1650, RTX 3050, or RTX 4050).
+### Recommended Models: 3B–4B Instruct (`Q4_K_M` GGUF)
+- **Examples**: `Llama 3.2 3B Instruct` or `Phi-3.5 Mini Instruct` (`Q4_K_M` quantization)
+- **Memory Footprint**: **~2.0–2.4 GB VRAM** (leaves plenty of headroom on 4GB or 6GB GPUs like GTX 1650, RTX 3050, or RTX 4050).
 - **Inference Speed**: ~40–60 tokens/second on GPU, ~10–15 tokens/second on CPU.
-- **Why it's best**: Unrivaled reasoning scores in the 3B class, rigorous multiple-choice distractors, and strictly adheres to structured JSON schemas without extraneous preamble.
+- **Why it works well**: Combined with OpenAI Structured Outputs grammar enforcement, compact instruct models reliably produce valid JSON schemas and realistic distractors on modest hardware.
 
 ### Optimal LM Studio Settings:
 1. **Context Length (`n_ctx`)**: Set to **`4096`** or **`8192`**. Do not use 32k or 128k on lower-end systems, as large KV caches consume excessive VRAM.
@@ -61,7 +56,7 @@ pip install -r requirements.txt
 ```
 
 ### 3. Start LM Studio Local Server
-1. In LM Studio, search and download `Qwen/Qwen2.5-3B-Instruct-GGUF` (`qwen2.5-3b-instruct-q4_k_m.gguf`).
+1. In LM Studio, search and download an Instruct GGUF model (e.g. a 3B `Q4_K_M` model).
 2. Load the model.
 3. Switch to the **Local Server** tab in LM Studio.
 4. Click **Start Server** on port `1234`.

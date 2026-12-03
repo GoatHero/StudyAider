@@ -17,7 +17,7 @@ class TestExporter(unittest.TestCase):
         self.exam = PracticeExam(
             title="Psychology Midterm Practice",
             created_at="2026-11-13 10:00",
-            model_used="qwen2.5-3b-instruct",
+            model_used="local-model",
             questions=[
                 PracticeQuestion(
                     id=1,

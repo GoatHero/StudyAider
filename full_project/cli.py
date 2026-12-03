@@ -1,5 +1,5 @@
 """
-Command-Line Interface (CLI) for StudyForge Practice Exam Generator.
+Command-Line Interface (CLI) for StudyAider Practice Exam Generator.
 """
 import sys
 import argparse
@@ -19,7 +19,12 @@ from src.exam.exporter import export_exam_to_markdown_student, export_exam_to_ma
 
 
 def main():
-    parser = argparse.ArgumentParser(description="StudyForge CLI: Local RAG Practice Exam Generator")
+    parser = argparse.ArgumentParser(description="StudyAider CLI: Local RAG Practice Exam Generator")
+    parser.add_argument(
+        "--url",
+        default=DEFAULT_LM_STUDIO_URL,
+        help="LM Studio OpenAI-compatible server URL (or set LM_STUDIO_URL env var)"
+    )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     # 1. Connection Check
@@ -49,7 +54,7 @@ def main():
 
     args = parser.parse_args()
     store = VectorStore()
-    llm = LMStudioClient()
+    llm = LMStudioClient(base_url=args.url)
     orchestrator = ExamOrchestrator(vector_store=store, llm_client=llm)
 
     if args.command == "check-connection":

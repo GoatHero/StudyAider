@@ -24,15 +24,10 @@ def normalize_base_url(url: str) -> str:
     """
     Normalizes the user-provided LM Studio URL to ensure it has a scheme
     and points to the OpenAI-compatible /v1 endpoint.
-    Examples:
-      'http://127.0.0.1:1234'    -> 'http://127.0.0.1:1234/v1'
-      'http://127.0.0.1:1234/'   -> 'http://127.0.0.1:1234/v1'
-      'http://127.0.0.1:1234/v1' -> 'http://127.0.0.1:1234/v1'
-      '127.0.0.1:1234'           -> 'http://127.0.0.1:1234/v1'
-      'localhost:1234'           -> 'http://localhost:1234/v1'
+    Returns an empty string if no URL is provided.
     """
-    if not url:
-        return "http://localhost:1234/v1"
+    if not url or not url.strip():
+        return ""
     
     clean = url.strip().rstrip("/")
     if not clean.startswith("http://") and not clean.startswith("https://"):
@@ -58,18 +53,28 @@ class LMStudioClient:
     """
     Manages communication with LM Studio's OpenAI-compatible server.
     """
-    def __init__(self, base_url: str = DEFAULT_LM_STUDIO_URL, default_model: str = DEFAULT_MODEL_NAME):
-        self.base_url = normalize_base_url(base_url)
-        self.root_url = get_root_url(self.base_url)
+    def __init__(self, base_url: Optional[str] = None, default_model: str = DEFAULT_MODEL_NAME):
+        raw_url = base_url if base_url is not None else DEFAULT_LM_STUDIO_URL
+        self.base_url = normalize_base_url(raw_url)
+        self.root_url = get_root_url(self.base_url) if self.base_url else ""
         self.default_model = default_model
         # OpenAI client requires base_url ending with /v1
-        self.client = OpenAI(base_url=self.base_url, api_key="lm-studio")
+        self.client = OpenAI(base_url=self.base_url, api_key="lm-studio") if self.base_url else None
 
     def check_connection(self) -> Dict[str, Any]:
         """
         Pings LM Studio endpoints to verify server availability and loaded models.
         Tries both /v1/models (OpenAI standard) and /api/v0/models (LM Studio native).
         """
+        if not self.base_url:
+            return {
+                "connected": False,
+                "has_model": False,
+                "base_url": "",
+                "error": "No server URL configured",
+                "message": "No LM Studio Server Base URL configured. Enter a server URL (e.g. http://<host>:1234/v1)."
+            }
+
         candidate_endpoints = [
             f"{self.base_url}/models",             # e.g. http://127.0.0.1:1234/v1/models
             f"{self.root_url}/v1/models",           # fallback standard
@@ -143,7 +148,7 @@ class LMStudioClient:
                 "error": f"HTTP {last_status}",
                 "message": (
                     f"LM Studio server reached at '{self.root_url}', but endpoints returned HTTP {last_status}.\n"
-                    "Ensure the Local Server is started in LM Studio on port 1234."
+                    "Ensure the Local Server is started in LM Studio."
                 )
             }
 
@@ -157,25 +162,31 @@ class LMStudioClient:
                 f"Details: {last_error}\n\n"
                 "Please verify:\n"
                 "1. LM Studio is open and a model is loaded.\n"
-                "2. The Local Server is started (tab with '<->' icon) on port 1234.\n"
-                "3. In LM Studio, the base URL should be: http://127.0.0.1:1234/v1"
+                "2. The Local Server is started (tab with '<->' icon).\n"
+                "3. The Server Base URL is reachable (e.g. http://<host>:<port>/v1)."
             )
         }
 
     def _resolve_target_model(self, model: Optional[str] = None) -> str:
         """Resolves target model ID, validating server connection and loaded model status."""
+        if not self.base_url or self.client is None:
+            raise RuntimeError(
+                "LM Studio Server Base URL is not configured.\n"
+                "Please enter the Server Base URL in the sidebar, pass --url, or set LM_STUDIO_URL."
+            )
+
         target_model = model
         if not target_model or target_model == "auto":
             status = self.check_connection()
             if not status.get("connected"):
                 raise RuntimeError(
                     f"Cannot reach LM Studio at '{self.base_url}'.\n"
-                    "Please verify that LM Studio is open and the local server is started on port 1234."
+                    "Please verify that LM Studio is open and the local server is started."
                 )
             if not status.get("has_model"):
                 raise RuntimeError(
                     "LM Studio's local server is running, but NO model is currently loaded in memory.\n"
-                    "Action: In LM Studio, select and load a model (e.g. Qwen 2.5 3B Instruct) into memory, then retry."
+                    "Action: In LM Studio, select and load an instruct model into memory, then retry."
                 )
             target_model = status["active_model"]
         return target_model

@@ -47,13 +47,15 @@ def extract_text_via_tesseract(img: Image.Image) -> str:
 
 def extract_text_via_lm_studio_vision(
     img: Image.Image,
-    lm_studio_url: str = "http://localhost:1234/v1",
+    lm_studio_url: Optional[str] = None,
     model_name: Optional[str] = None
 ) -> str:
     """
-    Fallback method: Transcribes text using an active Vision LLM (e.g. Qwen2-VL)
+    Fallback method: Transcribes text using an active Vision LLM
     hosted in LM Studio if the user has one loaded.
     """
+    if not lm_studio_url:
+        return ""
     try:
         import httpx
         buffered = BytesIO()

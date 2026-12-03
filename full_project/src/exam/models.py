@@ -4,7 +4,6 @@ and student exam evaluations.
 """
 from enum import Enum
 from typing import List, Optional, Dict, Any
-from pydantic import BaseModel, Field
 from pydantic import BaseModel, Field, field_validator
 
 
@@ -122,7 +121,7 @@ class PracticeExam(BaseModel):
     title: str
     created_at: str
     questions: List[PracticeQuestion] = []
-    model_used: str = "qwen2.5-3b-instruct"
+    model_used: str = "local-model"
     scope: str = "all"
 
 

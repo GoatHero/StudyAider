@@ -1,6 +1,6 @@
 """
 Core Exam Generator Orchestrator.
-Combines Authority-Weighted RAG retrieval with Qwen 2.5 3B generation for:
+Combines Authority-Weighted RAG retrieval with local LLM generation via LM Studio for:
 1. Targeted on-demand topic drills
 2. Comprehensive multi-document practice exams
 3. Automated exam grading and citation evaluation
@@ -13,7 +13,6 @@ from datetime import datetime
 from config import AUTHORITY_WEIGHTS, DEFAULT_TOP_K, DEFAULT_MODEL_NAME
 from src.exam.models import (
     PracticeQuestion, PracticeExam, QuestionEvaluation,
-    ExamEvaluationResult, AuthorityTier, QuestionType, DifficultyLevel
     ExamEvaluationResult, AuthorityTier, QuestionType, DifficultyLevel,
     QuestionListResponse
 )

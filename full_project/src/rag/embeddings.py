@@ -55,10 +55,12 @@ def embed_query_local(query: str, model_name: str = DEFAULT_EMBEDDING_MODEL) -> 
 
 def embed_texts_lm_studio(
     texts: List[str],
-    lm_studio_url: str = "http://localhost:1234/v1",
+    lm_studio_url: Optional[str] = None,
     model: str = "text-embedding-nomic-embed-text-v1.5"
 ) -> Optional[np.ndarray]:
     """Queries LM Studio's /v1/embeddings endpoint if an embedding model is hosted there."""
+    if not lm_studio_url:
+        return None
     try:
         import httpx
         url = f"{lm_studio_url.rstrip('/')}/embeddings"

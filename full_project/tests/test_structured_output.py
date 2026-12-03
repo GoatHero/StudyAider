@@ -109,7 +109,7 @@ class TestOpenAIStructuredOutputs(unittest.TestCase):
         client.check_connection = MagicMock(return_value={
             "connected": True,
             "has_model": True,
-            "active_model": "qwen2.5-3b-instruct"
+            "active_model": "local-model"
         })
 
         expected_obj = QuestionListResponse(questions=[
@@ -137,7 +137,7 @@ class TestOpenAIStructuredOutputs(unittest.TestCase):
         result = client.generate_structured(
             messages=[{"role": "user", "content": "Generate question"}],
             response_format=QuestionListResponse,
-            model="qwen2.5-3b-instruct"
+            model="local-model"
         )
 
         self.assertEqual(len(result.questions), 1)
@@ -153,7 +153,7 @@ class TestOpenAIStructuredOutputs(unittest.TestCase):
         client.check_connection = MagicMock(return_value={
             "connected": True,
             "has_model": True,
-            "active_model": "qwen2.5-3b-instruct"
+            "active_model": "local-model"
         })
 
         # Beta parse throws exception (simulating older LM Studio or unsupported param)
@@ -186,7 +186,7 @@ class TestOpenAIStructuredOutputs(unittest.TestCase):
         result = client.generate_structured(
             messages=[{"role": "user", "content": "Generate"}],
             response_format=QuestionListResponse,
-            model="qwen2.5-3b-instruct"
+            model="local-model"
         )
 
         self.assertEqual(len(result.questions), 1)

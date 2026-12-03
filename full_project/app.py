@@ -1,6 +1,6 @@
 """
-StudyForge: Local RAG Practice Exam Generator
-Powered by LM Studio (Qwen 2.5 3B Instruct) & Authority-Weighted RAG.
+StudyAider: Local RAG Practice Exam Generator
+Powered by LM Studio & Authority-Weighted RAG.
 """
 import os
 import shutil
@@ -28,7 +28,7 @@ from src.utils.helpers import format_source_badge
 
 # Page Configuration
 st.set_page_config(
-    page_title="StudyForge | Local RAG Practice Exam Generator",
+    page_title="StudyAider | Local RAG Practice Exam Generator",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -64,42 +64,49 @@ vector_store = st.session_state.vector_store
 # SIDEBAR: LM Studio Connection & Hardware Optimization
 # =====================================================================
 with st.sidebar:
-    st.title("StudyForge")
+    st.title("StudyAider")
     st.caption("Local Exam Generator & RAG System")
     st.divider()
 
     st.subheader("LM Studio Connection")
-    lm_url = st.text_input("Server Base URL", value=DEFAULT_LM_STUDIO_URL)
+    lm_url = st.text_input(
+        "Server Base URL",
+        value=DEFAULT_LM_STUDIO_URL,
+        placeholder="http://<host>:1234/v1"
+    )
     llm_client = LMStudioClient(base_url=lm_url)
 
     # Check connection
-    conn_info = llm_client.check_connection()
-    if conn_info["connected"]:
-        if conn_info.get("has_model"):
-            active_model = conn_info.get("active_model", "Unknown")
-            st.markdown(f'<span class="status-badge-green">Connected</span>', unsafe_allow_html=True)
-            st.write(f"**Loaded Model:** `{active_model}`")
-        else:
-            st.markdown(
-                '<span style="background-color: #fef3c7; color: #b45309; padding: 4px 10px; border-radius: 9999px; font-weight: 600; font-size: 0.85rem;">[!] No Model Loaded</span>',
-                unsafe_allow_html=True
-            )
-            st.warning(
-                "LM Studio local server is online on port 1234, but **no model is loaded into memory**.\n\n"
-                "**Action required:**\n"
-                "1. Go to LM Studio.\n"
-                "2. Click the top dropdown or search tab, and **load Qwen 2.5 3B Instruct**.\n"
-                "3. Once loaded, refresh or generate questions."
-            )
+    if not lm_url.strip():
+        st.info("Enter your LM Studio Server Base URL above (e.g. `http://<host>:1234/v1`).")
     else:
-        st.markdown(f'<span class="status-badge-red">Disconnected</span>', unsafe_allow_html=True)
-        st.warning(
-            "LM Studio local server is offline.\n\n"
-            "**Steps to start:**\n"
-            "1. Open LM Studio.\n"
-            "2. Load **Qwen 2.5 3B Instruct**.\n"
-            "3. Go to the **Local Server** tab and click **Start Server**."
-        )
+        conn_info = llm_client.check_connection()
+        if conn_info["connected"]:
+            if conn_info.get("has_model"):
+                active_model = conn_info.get("active_model", "Unknown")
+                st.markdown(f'<span class="status-badge-green">Connected</span>', unsafe_allow_html=True)
+                st.write(f"**Loaded Model:** `{active_model}`")
+            else:
+                st.markdown(
+                    '<span style="background-color: #fef3c7; color: #b45309; padding: 4px 10px; border-radius: 9999px; font-weight: 600; font-size: 0.85rem;">[!] No Model Loaded</span>',
+                    unsafe_allow_html=True
+                )
+                st.warning(
+                    "LM Studio local server is online, but **no model is loaded into memory**.\n\n"
+                    "**Action required:**\n"
+                    "1. Go to LM Studio.\n"
+                    "2. Click the top dropdown or search tab, and **load an Instruct LLM**.\n"
+                    "3. Once loaded, refresh or generate questions."
+                )
+        else:
+            st.markdown(f'<span class="status-badge-red">Disconnected</span>', unsafe_allow_html=True)
+            st.warning(
+                "LM Studio local server is unreachable.\n\n"
+                "**Steps to start:**\n"
+                "1. Open LM Studio.\n"
+                "2. Load a local **Instruct LLM**.\n"
+                "3. Go to the **Local Server** tab and click **Start Server**."
+            )
 
     st.divider()
     st.subheader("Authority Weighting")
@@ -112,11 +119,11 @@ with st.sidebar:
         help="Higher values prioritize professor slides and textbook chapters over student notes during question generation."
     )
 
-    with st.expander("Low-End System Tips (Qwen 2.5 3B)"):
+    with st.expander("Low-End System Tips"):
         st.markdown("""
         **Optimal Settings in LM Studio for 4GB-6GB VRAM:**
-        - **Model**: `qwen2.5-3b-instruct-q4_k_m.gguf`
-        - **VRAM Footprint**: ~2.2 GB
+        - **Model**: Any 3B Instruct `Q4_K_M` GGUF model
+        - **VRAM Footprint**: ~2.0–2.4 GB
         - **GPU Offload**: Offload all layers to GPU (`Max`)
         - **Context Window (`n_ctx`)**: Set to **`4096`**
         - **Flash Attention**: Checked (reduces VRAM)
@@ -126,7 +133,7 @@ with st.sidebar:
 orchestrator = ExamOrchestrator(vector_store=vector_store, llm_client=llm_client)
 
 # Main Page Header
-st.markdown('<div class="main-header">StudyForge: Practice Exam Generator</div>', unsafe_allow_html=True)
+st.markdown('<div class="main-header">StudyAider: Practice Exam Generator</div>', unsafe_allow_html=True)
 st.markdown('<div class="sub-header">Generate realistic, source-grounded practice exam questions from your course slides, textbooks, and notes using local AI.</div>', unsafe_allow_html=True)
 
 # Tabs
@@ -267,7 +274,7 @@ with tab2:
         if not topic_input.strip():
             st.warning("Please type a topic or concept first.")
         else:
-            with st.spinner(f"Retrieving authoritative evidence and querying Qwen 2.5 3B for '{topic_input}'..."):
+            with st.spinner(f"Retrieving authoritative evidence and querying local LLM for '{topic_input}'..."):
                 try:
                     q_list = orchestrator.generate_topic_questions(
                         topic=topic_input.strip(),
@@ -333,7 +340,7 @@ with tab3:
         if not sources:
             st.warning("Please upload materials in the Document Pool tab first.")
         else:
-            with st.spinner("Analyzing study pool and formulating comprehensive exam with Qwen 2.5 3B..."):
+            with st.spinner("Analyzing study pool and formulating comprehensive exam with local LLM..."):
                 try:
                     exam = orchestrator.generate_comprehensive_exam(
                         count=exam_q_count,

@@ -1,5 +1,5 @@
 """
-Automated end-to-end prompt test runner for StudyForge.
+Automated end-to-end prompt test runner for StudyAider.
 
 Parses test scenarios from test_prompts.txt, ingests the corresponding evidence
 subsets into isolated temporary VectorStore databases, invokes the exact same
@@ -229,7 +229,7 @@ def build_markdown_report(run_payload: Dict[str, Any]) -> str:
     """Formats the full test run payload into a readable Markdown report."""
     meta = run_payload["metadata"]
     lines = [
-        "# StudyForge Prompt Test Run Report",
+        "# StudyAider Prompt Test Run Report",
         "",
         f"- **Timestamp**: `{meta['timestamp']}`",
         f"- **LM Studio URL**: `{meta['lm_studio_url']}`",
@@ -298,7 +298,7 @@ def build_markdown_report(run_payload: Dict[str, Any]) -> str:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run StudyForge end-to-end tests from test_prompts.txt")
+    parser = argparse.ArgumentParser(description="Run StudyAider end-to-end tests from test_prompts.txt")
     parser.add_argument("--prompts-file", default=str(REPO_ROOT / "test_prompts.txt"), help="Path to test_prompts.txt")
     parser.add_argument("--url", default=DEFAULT_LM_STUDIO_URL, help="LM Studio OpenAI-compatible base URL")
     parser.add_argument("--model", default=None, help="Optional LM Studio model ID override")
@@ -318,6 +318,9 @@ def main():
     llm = LMStudioClient(base_url=args.url)
     active_model = args.model or "dry-run"
     if not args.dry_run:
+        if not args.url:
+            print("[ERROR] No LM Studio URL provided. Pass --url http://<host>:<port>/v1 or set LM_STUDIO_URL.")
+            sys.exit(1)
         conn = llm.check_connection()
         if not conn.get("connected") or not conn.get("has_model"):
             print(f"[ERROR] LM Studio connection check failed:\n{conn.get('message')}")
@@ -333,7 +336,7 @@ def main():
     ingestion_stats: Dict[str, Dict[str, Any]] = {}
     results: List[Dict[str, Any]] = []
 
-    with tempfile.TemporaryDirectory(prefix="studyforge_test_dbs_") as tmp_dir:
+    with tempfile.TemporaryDirectory(prefix="studyaider_test_dbs_") as tmp_dir:
         stores: Dict[str, VectorStore] = {}
         for scope in scopes_needed:
             db_path = Path(tmp_dir) / f"{scope}.db"
